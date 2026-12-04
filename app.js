@@ -22,6 +22,8 @@
     fulfil: load("simba.fulfil", { mode: "delivery", store: STORES[0] }),
     orders: load("simba.orders", []),
   };
+  const DEFAULT_ADDRESS = "KG 123 St, Nyarutarama";
+  if (!state.fulfil.address) state.fulfil.address = DEFAULT_ADDRESS;
   const save = () => {
     localStorage.setItem("simba.cart", JSON.stringify(state.cart));
     localStorage.setItem("simba.favs", JSON.stringify(state.favs));
@@ -52,7 +54,9 @@
   function updateHeader() {
     $("#cartCount").textContent = cartCount();
     $("#cartTotalHeader").textContent = rwf(subtotal());
-    $("#deliveryLabel").textContent = `${FULFIL[state.fulfil.mode].label} · ${state.fulfil.store.replace(/^Simba /, "")}`;
+    const m = state.fulfil.mode;
+    $("#deliveryKicker").textContent = m === "pickup" ? "Pickup from" : m === "shipping" ? "Ship to" : "Deliver to";
+    $("#deliveryLabel").textContent = m === "pickup" ? state.fulfil.store : state.fulfil.address;
   }
 
   // ---------- Components ----------
@@ -246,7 +250,7 @@
               : `<div class="two"><label class="field">Full name<input name="name" required placeholder="e.g. Uwase Aline"></label>
                    <label class="field">Phone number<input name="phone" required type="tel" pattern="^(\\+?250)?0?7[2389]\\d{7}$" placeholder="07X XXX XXXX"></label></div>
                  <div class="two"><label class="field">District<select name="district"><option>Gasabo</option><option>Kicukiro</option><option>Nyarugenge</option>${mode === "shipping" ? "<option>Musanze</option><option>Huye</option><option>Rubavu</option><option>Rwamagana</option><option>Other</option>" : ""}</select></label>
-                   <label class="field">Sector / Street<input name="street" required placeholder="e.g. Kimironko, KG 11 Ave"></label></div>
+                   <label class="field">Sector / Street<input name="street" required value="${esc(state.fulfil.address)}" placeholder="e.g. KG 123 St, Nyarutarama"></label></div>
                  <label class="field">Delivery instructions (optional)<textarea name="notes" rows="2" placeholder="Gate colour, landmark…"></textarea></label>`}
             ${mode !== "shipping" ? `<b style="font-size:14px">Choose a time slot</b><div class="slots" style="margin-top:8px">${s.map((x, i) => `<button type="button" class="slot ${i === 0 ? "sel" : ""}" data-slot="${esc(x)}">${x}</button>`).join("")}</div>` : `<p class="ship">Estimated arrival: 1–3 business days.</p>`}
           </div>
@@ -279,6 +283,7 @@
       e.preventDefault();
       const fd = Object.fromEntries(new FormData(e.target));
       if (fd.store) { state.fulfil.store = fd.store; }
+      if (fd.street) { state.fulfil.address = fd.street.trim(); }
       const order = {
         id: "SMB-" + Date.now().toString().slice(-8),
         date: new Date().toISOString(),
@@ -389,10 +394,15 @@
     $("#fulfilOptions").querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
       state.fulfil.mode = b.dataset.mode; save(); drawFulfil(); updateHeader(); render();
     });
+    const pickup = state.fulfil.mode === "pickup";
+    $("#addressField").style.display = pickup ? "none" : "";
+    $("#storeLabel").textContent = pickup ? "Pickup store" : "Nearest store";
+    $("#addressInput").value = state.fulfil.address;
   }
   $("#storeSelect").innerHTML = STORES.map(s => `<option>${s}</option>`).join("");
   $("#storeSelect").onchange = e => { state.fulfil.store = e.target.value; save(); updateHeader(); render(); };
   $("#deliveryBtn").onclick = () => { drawFulfil(); $("#storeSelect").value = state.fulfil.store; $("#deliveryModal").classList.add("on"); overlay.classList.add("on"); };
+  $("#addressInput").oninput = e => { state.fulfil.address = e.target.value.trim() || DEFAULT_ADDRESS; save(); updateHeader(); };
   $("#deliveryModal").onclick = e => { if (e.target.id === "deliveryModal") closeAll(); };
 
   window.addEventListener("hashchange", render);
