@@ -41,14 +41,14 @@ img { max-width: 100%; }
 .cart-icon { position: relative; }
 .cart-icon em { position: absolute; top: -8px; right: -10px; background: var(--accent); color: var(--ink);
   font-style: normal; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 6px; }
-.subbar { background: #fdeadb; color: var(--ink); display: flex; align-items: center; gap: 10px; padding: 6px 20px;
+.subbar { background: var(--brand-dark); color: #fff; border-top: 1px solid rgba(255,255,255,.15); display: flex; align-items: center; gap: 10px; padding: 6px 20px;
   overflow-x: auto; scrollbar-width: none; }
 .subbar::-webkit-scrollbar { display: none; }
-.subbar-pill { background: #fff; color: var(--ink); white-space: nowrap; font-weight: 400; font-size: 14px; border: 1px solid var(--line); }
-.subbar-pill:hover { background: #fff; border-color: var(--brand); }
+.subbar-pill { background: #fff; color: var(--ink); white-space: nowrap; font-weight: 400; font-size: 14px; border: 1px solid transparent; }
+.subbar-pill:hover { background: #fff; border-color: var(--accent); }
 .subnav { display: flex; gap: 4px; }
-.subnav a { white-space: nowrap; font-size: 14px; padding: 6px 10px; border-radius: 999px; }
-.subnav a:hover { text-decoration: underline; }
+.subnav a { white-space: nowrap; font-size: 14px; font-weight: 600; padding: 6px 10px; border-radius: 999px; color: #fff; }
+.subnav a:hover { background: rgba(255,255,255,.15); text-decoration: none; }
 
 /* ---------- Layout ---------- */
 .app { max-width: 1500px; margin: auto; padding: 18px 20px 40px; min-height: 60vh; }
@@ -72,7 +72,7 @@ img { max-width: 100%; }
 .tile.yellow { background: #fff3c4; }
 .tile.green { background: #dff3e4; }
 .tile.pink { background: #fde4ea; }
-.tile.blue { background: #e3edf9; }
+.tile.blue { background: #ffe1cc; }
 .btn { border: 1px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 9px 20px;
   font-weight: 700; display: inline-block; width: fit-content; }
 .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
