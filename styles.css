@@ -25,7 +25,7 @@ img { max-width: 100%; }
 .header { background: var(--brand); color: #fff; position: sticky; top: 0; z-index: 30; }
 .header-inner { display: flex; align-items: center; gap: 14px; padding: 10px 20px; max-width: 1500px; margin: auto; }
 .logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.logo-mark { width: 48px; height: 48px; border-radius: 50%; background: #fff; padding: 2px; display: block; }
+.logo-mark { width: 46px; height: 46px; display: block; }
 .logo-text { font-family: Georgia, "Times New Roman", serif; text-transform: uppercase; font-weight: 700; font-size: 22px; line-height: 1; letter-spacing: 3px; display: flex; flex-direction: column; }
 .logo-text small { font-size: 9.5px; font-weight: 700; letter-spacing: 1.6px; margin-top: 3px; text-transform: uppercase; opacity: .9; }
 .pill { border: 0; border-radius: 999px; padding: 8px 16px; background: transparent; color: inherit; font-weight: 600; }
