@@ -9,7 +9,7 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const BASE = "https://simba.test/simba-shop/";
 const SHOTS = process.argv[2];
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp", ".json": "application/json" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".json": "application/json" };
 
 let failures = 0;
 const check = (ok, msg) => { console.log(`${ok ? "PASS" : "FAIL"}  ${msg}`); if (!ok) failures++; };
@@ -54,6 +54,7 @@ async function missingAlt(page) {
     await page.goto(BASE + "#/");
     await page.waitForSelector(".hero .tile.main img");
     check(await page.locator(".hero > .tile").count() === 5, "desktop: five promo tiles");
+    check(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('700 16px "Figtree"') && [...document.fonts].some(f => f.family.replace(/"/g, "") === "Figtree" && f.status === "loaded"); }), "font: Figtree loaded from /simba-shop/fonts/");
     check((await page.textContent(".tile.main h1")).includes("Groceries delivered in as little as 2 hours"), "desktop: main headline");
     check(await page.locator(".tile.main a.btn").count() === 1 && (await page.textContent(".tile.main a.btn")).trim() === "Shop groceries", "desktop: one Shop groceries button");
     const tiles = await page.$$eval(".hero > .tile:not(.main) h2 a", as => as.map(a => a.textContent + "→" + a.getAttribute("href")));

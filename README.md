@@ -33,6 +33,7 @@ Open `index.html` in a browser, or serve the parent folder so the URL matches Gi
 
   Products without a photo show a neutral "Photo coming soon" placeholder. Never use another brand's packaging for a branded product.
 - `images.js`: generated photo metadata and credits, shown at `#/credits` (linked in the footer).
+- `fonts/figtree-latin.woff2`: the Figtree typeface (SIL Open Font License, `fonts/OFL.txt`), self-hosted. It's a free stand-in for Walmart's Everyday Sans, which is proprietary and can't be used. To switch fonts, change the `@font-face` block at the top of `styles.css`.
 - `styles.css`: brand colours are variables at the top (`--brand`, `--accent`, …).
 - `app.js`: pages, cart and checkout logic.
 - `tools/smoke-test.js`: Playwright checks at 1440px and 390px (`node tools/smoke-test.js [screenshotDir]`). It serves the site under `/simba-shop/` with request routing, so no server is needed.
