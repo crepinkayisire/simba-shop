@@ -4,58 +4,82 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Simba Supermarket – Shop Online | Groceries Delivered in Kigali</title>
-  <link rel="icon" href="lion.png?v=202612041730" />
-  <link rel="stylesheet" href="styles.css?v=202612041730" />
+  <meta name="description" content="Shop Simba Supermarket online. Groceries delivered across Kigali in as little as 2 hours, or pick up in store." />
+  <meta name="theme-color" content="#b84a14" />
+  <link rel="icon" href="lion.png?v=202612041834" />
+  <link rel="preload" as="image" href="images/promo/main-640.webp" imagesrcset="images/promo/main-640.webp 640w, images/promo/main-1024.webp 1024w" imagesizes="(max-width: 700px) 52vw, (max-width: 1000px) 56vw, 30vw" />
+  <link rel="stylesheet" href="styles.css?v=202612041834" />
 </head>
 <body>
-  <!-- Top header -->
+  <a class="skip" href="#app">Skip to main content</a>
+
   <header class="header">
     <div class="header-inner">
-      <a href="#/" class="logo" aria-label="Simba Supermarket home">
-        <img class="logo-mark" src="lion.png?v=202612041730" alt="" />
-        <span class="logo-text">simba<small>supermarket</small></span>
-      </a>
-
-      <button class="deliv" id="deliveryBtn" aria-label="Choose delivery or pickup">
-        <span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
-        <div><small id="deliveryKicker">Deliver to</small><b id="deliveryLabel">KG 123 St, Nyarutarama</b></div>
-        <span class="chev"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open departments menu" aria-controls="deptDrawer" aria-expanded="false">
+        <svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
 
-      <form class="search" id="searchForm" role="search">
-        <input id="searchInput" type="search" placeholder="Search everything at Simba online and in store" autocomplete="off" />
-        <button type="submit" aria-label="Search"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a href="#/" class="logo" aria-label="Simba Supermarket, home">
+        <img class="logo-mark" src="lion.png?v=202612041834" alt="" width="50" height="50" />
+        <span class="logo-text" aria-hidden="true">Simba<small>Supermarket</small></span>
+      </a>
+
+      <button class="deliv" id="deliveryBtn" aria-haspopup="dialog" aria-controls="deliveryModal">
+        <span class="ic"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+        <span class="deliv-text"><small id="deliveryKicker">Delivery · free over RWF 30,000</small><b id="deliveryLabel">KG 123 St, Nyarutarama</b></span>
+        <span class="chev"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+
+      <form class="search" id="searchForm" role="search" aria-label="Products">
+        <label class="sr-only" for="searchInput">Search products</label>
+        <input id="searchInput" type="search" placeholder="Search everything at Simba online and in store" autocomplete="off" enterkeyhint="search" />
+        <button type="submit" aria-label="Search">
+          <svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
       </form>
 
-      <a href="#/account" class="header-link hide-sm"><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><small>Reorder</small><b>My Items</b></div></a>
-      <a href="#/account" class="header-link hide-sm"><span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><div><small>Sign In</small><b>Account</b></div></a>
-      <a href="#/cart" class="header-link cart-link" aria-label="Cart">
-        <span class="cart-icon"><svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6.2"/></svg><em id="cartCount">0</em></span>
-        <div><b id="cartTotalHeader">RWF 0</b></div>
+      <a href="#/account" class="header-link hide-sm">
+        <span><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+        <span class="hl-text"><small>Reorder</small><b>My Items</b></span>
+      </a>
+      <a href="#/account" class="header-link hide-sm">
+        <span><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+        <span class="hl-text"><small>Sign In</small><b>Account</b></span>
+      </a>
+      <a href="#/cart" class="header-link cart-link" id="cartLink" aria-label="Cart, 0 items, RWF 0">
+        <span class="cart-icon">
+          <svg class="i" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6.2"/></svg>
+          <em id="cartCount" aria-hidden="true">0</em>
+        </span>
+        <b id="cartTotalHeader" aria-hidden="true">RWF 0</b>
       </a>
     </div>
 
     <div class="subbar">
       <div class="subbar-inner">
-        <button class="dept-btn" id="deptBtn"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Departments</button>
-        <nav class="subnav" id="subnav"></nav>
+        <button class="dept-btn" id="deptBtn" aria-controls="deptDrawer" aria-expanded="false">
+          <svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Departments
+        </button>
+        <nav class="subnav" id="subnav" aria-label="Popular departments"></nav>
       </div>
     </div>
   </header>
 
-  <!-- Departments drawer -->
-  <aside class="drawer left" id="deptDrawer" aria-hidden="true">
-    <div class="drawer-head"><b>All Departments</b><button class="x" data-close>✕</button></div>
+  <!-- Departments drawer: the full catalog -->
+  <aside class="drawer left" id="deptDrawer" aria-label="All departments" aria-hidden="true" inert>
+    <div class="drawer-head"><h2>All Departments</h2><button class="x" data-close aria-label="Close departments menu">✕</button></div>
     <ul id="deptList" class="dept-list"></ul>
   </aside>
 
-  <!-- Delivery options modal -->
-  <div class="modal" id="deliveryModal" aria-hidden="true">
+  <!-- Delivery options dialog -->
+  <div class="modal" id="deliveryModal" role="dialog" aria-modal="true" aria-labelledby="deliveryTitle" aria-hidden="true" inert>
     <div class="modal-card">
-      <div class="drawer-head"><b>How do you want your items?</b><button class="x" data-close>✕</button></div>
-      <div class="fulfil-options" id="fulfilOptions"></div>
+      <div class="drawer-head"><h2 id="deliveryTitle">How do you want your items?</h2><button class="x" data-close aria-label="Close">✕</button></div>
+      <div class="fulfil-options" id="fulfilOptions" role="radiogroup" aria-label="Fulfilment method"></div>
+      <p class="fulfil-note" id="fulfilNote"></p>
       <label class="field" id="addressField">Delivery address
-        <input id="addressInput" type="text" placeholder="e.g. KG 123 St, Nyarutarama" />
+        <input id="addressInput" type="text" placeholder="e.g. KG 123 St, Nyarutarama" autocomplete="street-address" />
       </label>
       <label class="field"><span id="storeLabel">Nearest store</span>
         <select id="storeSelect"></select>
@@ -66,21 +90,20 @@
 
   <div class="overlay" id="overlay"></div>
 
-  <main id="app" class="app"></main>
+  <main id="app" class="app" tabindex="-1"></main>
 
   <footer class="footer">
-    <div class="feedback">We'd love to hear what you think! <button class="pill">Give feedback</button></div>
     <div class="footer-links">
-      <a href="#/">All Departments</a><a href="#/">Store Directory</a><a href="#/">Careers</a>
-      <a href="#/">Our Company</a><a href="#/">Delivery Areas</a><a href="#/">Help</a>
-      <a href="#/">Returns Policy</a><a href="#/">Privacy</a><a href="#/">Terms of Use</a>
+      <a href="#/">Home</a><a href="#/c/fresh">Fresh Produce</a><a href="#/c/food">Pantry</a><a href="#/c/drinks">Drinks</a>
+      <a href="#/c/cleaning">Household</a><a href="#/c/cosmetics">Beauty</a><a href="#/cart">Cart</a><a href="#/credits">Image credits</a>
     </div>
-    <p class="copy">© 2026 Simba Supermarket, Kigali, Rwanda. All rights reserved.</p>
+    <p class="copy">© 2026 Simba Supermarket, Kigali, Rwanda. Prices in Rwandan francs (RWF), VAT included.</p>
   </footer>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="products.js?v=202612041730"></script>
-  <script src="app.js?v=202612041730"></script>
+  <script src="products.js?v=202612041834"></script>
+  <script src="images.js?v=202612041834"></script>
+  <script src="app.js?v=202612041834"></script>
 </body>
 </html>

@@ -18,6 +18,63 @@ CAT = {
 }
 ORDER = list(dict.fromkeys(r[0] for r in rows))  # sheet order
 
+# Short labels for the nav bar, tiles and cards (full names stay in the Departments menu)
+SHORT = {"food": "Pantry", "fresh": "Fresh Produce", "drinks": "Drinks", "alcohol": "Wine & Spirits", "cleaning": "Household",
+         "cosmetics": "Beauty", "kitchen": "Kitchen", "electronics": "Electronics", "pets": "Pets", "toys": "Toys", "smoking": "Tobacco"}
+NAV_ORDER = ["fresh", "food", "drinks", "cleaning", "cosmetics", "alcohol", "kitchen", "electronics", "pets", "toys", "smoking"]
+
+# Customer-facing spelling fixes in product names (whole words, case-insensitive). IDs and prices are untouched.
+WORD_FIX = {"cabbege": "Cabbage", "cawpeas": "Cowpeas", "choufreur": "Cauliflower", "cologete": "Courgette", "garilic": "Garlic",
+            "pilled": "Peeled", "pilipli": "Chilli (Pili Pili)", "okla": "Okra", "rosmery": "Rosemary", "papayo": "Papaya",
+            "watermolen": "Watermelon", "protien": "Protein", "hazzelnut": "Hazelnut", "muesil": "Muesli", "dinking": "Drinking",
+            "flovoured": "Flavoured", "blackcurrent": "Blackcurrant", "vanila": "Vanilla", "suger": "Sugar", "hazelnet": "Hazelnut",
+            "chocolat": "Chocolate", "cacao": "Cacao"}
+PHRASE_FIX = [(r"\bEgg Plant\b", "Eggplant"), (r"\bGrape Fruit\b", "Grapefruit"), (r"\bREd\b", "Red"), (r"\bBoni Sele?c?\b(?!tion)", "Boni Selection"),
+              (r"\bSimba Passion\b", "Simba Passion Fruit"), (r"\bsawa sawa\b", "Sawa Sawa"), (r"(\w)& ", r"\1 & ")]
+SMALL = {"and", "or", "of", "with", "in", "&", "for", "de", "du", "la", "le", "a"}
+SIZE_RE = re.compile(r"(?<![\d.])(\d+(?:[.,]\d+)?)\s*(kgs?|grs?|gms?|g|ml|ltrs?|l|cl|pcs|pieces|bags|teabags|sachets|selfies?)\b\.?", re.I)
+UNIT_NORM = {"kg": "kg", "kgs": "kg", "g": "g", "gr": "g", "grs": "g", "gm": "g", "gms": "g", "ml": "ml", "l": "L", "ltr": "L", "ltrs": "L",
+             "cl": "cl", "pcs": "pcs", "pieces": "pcs", "bags": "bags", "teabags": "tea bags", "sachets": "sachets", "selfies": "bags", "selfie": "bags"}
+
+def clean_name(raw):
+    n = re.sub(r"\s+", " ", raw).strip()
+    for pat, rep_ in PHRASE_FIX: n = re.sub(pat, rep_, n, flags=re.I)
+    n = re.sub(r"\b[A-Za-z]+\b", lambda m: WORD_FIX.get(m.group(0).lower(), m.group(0)), n)
+    return n
+
+def split_size(n):
+    """'Bigtree Corn flakes 500g' -> ('Bigtree Corn Flakes', '500 g'). Internal 5-digit codes are dropped."""
+    size = None
+    multi = re.search(r"(?<![\d.])(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*(kgs?|grs?|gms?|g|ml|ltrs?|l|cl)\b", n, re.I)
+    if multi:
+        size = f"{multi.group(1)} × {multi.group(2).replace(',', '.')} {UNIT_NORM[multi.group(3).lower()]}"
+        n = n[:multi.start()] + " " + n[multi.end():]
+    else:
+        found = list(SIZE_RE.finditer(n))
+        if found:
+            weights = [m for m in found if UNIT_NORM[m.group(2).lower()] in ("kg", "g", "ml", "L", "cl")]
+            counts = [m for m in found if m not in weights]
+            if counts and weights:       # '50 sachets of 2g' -> '50 × 2 g'
+                c, w = counts[0], weights[0]
+                size = f"{c.group(1)} × {w.group(1)} {UNIT_NORM[w.group(2).lower()]}"
+                for m in sorted([c, w], key=lambda m: -m.start()): n = n[:m.start()] + " " + n[m.end():]
+                n = re.sub(r"\s+of\s*$|\bof\s+(?=\s|$)", " ", n)
+            else:
+                m = (weights or counts)[0]
+                size = f"{m.group(1).replace(',', '.')} {UNIT_NORM[m.group(2).lower()]}"
+                n = n[:m.start()] + " " + n[m.end():]
+    n = re.sub(r"\b\d{5}\b", " ", n)            # catalogue codes such as 32075
+    n = re.sub(r"\s+", " ", n).strip(" -,")
+    words = []
+    for i, w in enumerate(n.split(" ")):
+        if w.islower() and (i == 0 or w not in SMALL): w = w[:1].upper() + w[1:]
+        words.append(w)
+    return " ".join(words), size
+
+# Product photos: tools/product-images.json maps item id -> image file + licence (see CREDITS.md)
+try: IMAGES = json.load(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "product-images.json")))
+except FileNotFoundError: IMAGES = {}
+
 # Tidy subcategory labels (the sheet's grouping is kept; only display text changes)
 FIX = {
  "All Purpose Cleaners liquid deteregent And di": "All-Purpose Cleaners & Dishwashing Liquid",
@@ -89,13 +146,17 @@ for cat_name, sub_name, item_id, name, price, unit in (r[:6] for r in rows):
     cid = CAT[cat_name][0]
     sid = slug(label(sub_name))
     subs.setdefault(cid, {}); subs[cid].setdefault(sid, [label(sub_name), 0]); subs[cid][sid][1] += 1
-    products.append({"id": int(item_id), "cat": cid, "sub": sid, "name": re.sub(r"\s+", " ", name).strip(),
-                     "price": int(price.replace(",", "")), "unit": unit.strip(), "icon": icon(cat_name, sub_name, name)})
+    title, size = split_size(clean_name(name))
+    prod = {"id": int(item_id), "cat": cid, "sub": sid, "name": clean_name(name), "title": title, "size": size,
+            "price": int(price.replace(",", "")), "unit": unit.strip()}
+    if not size: del prod["size"]
+    if item_id.strip() in IMAGES: prod["img"] = IMAGES[item_id.strip()]["file"]
+    products.append(prod)
 
 cats = []
-for c in ORDER:
+for c in sorted(ORDER, key=lambda c: NAV_ORDER.index(CAT[c][0])):
     cid, nm, ic, col = CAT[c]
-    cats.append({"id": cid, "name": nm, "icon": ic, "color": col, "source": c,
+    cats.append({"id": cid, "name": nm, "short": SHORT[cid], "color": col, "source": c,
                  "subs": [{"id": k, "name": v[0], "count": v[1]} for k, v in sorted(subs[cid].items(), key=lambda kv: -kv[1][1])]})
 
 with open(out, "w") as f:

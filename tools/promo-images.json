@@ -1,0 +1,87 @@
+{
+ "main": {
+  "label": "Shop groceries (main tile)",
+  "alt": "Shopper holding a wire basket filled with carrots, tomatoes, oranges, corn and leafy greens",
+  "widths": [
+   640,
+   1024
+  ],
+  "w": 1024,
+  "h": 650,
+  "title": "Alone basket carrots - Credit to https://homegets.com/",
+  "creator": "homegets.com",
+  "creator_url": "https://www.flickr.com/photos/141436406@N04",
+  "source_url": "https://www.flickr.com/photos/141436406@N04/47186038171",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "changes": "Cropped and resized"
+ },
+ "fresh": {
+  "label": "Fresh Produce",
+  "alt": "Market stall piled with bananas, apples, grapes and other fresh fruit",
+  "widths": [
+   420,
+   720
+  ],
+  "w": 720,
+  "h": 480,
+  "title": "Variety of fresh fruits on organic food night market. Bali island, Indonesia.",
+  "creator": "Artem Beliaikin",
+  "creator_url": "https://www.flickr.com/photos/157635012@N07",
+  "source_url": "https://www.flickr.com/photos/157635012@N07/42805184804",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "changes": "Cropped and resized"
+ },
+ "breakfast": {
+  "label": "Pantry & Breakfast",
+  "alt": "Bowl of oat cereal with banana slices and pecans",
+  "widths": [
+   420,
+   720
+  ],
+  "w": 720,
+  "h": 480,
+  "title": "Oatmeal, Part 2",
+  "creator": "emmadiscovery",
+  "creator_url": "https://www.flickr.com/photos/8174757@N02",
+  "source_url": "https://www.flickr.com/photos/8174757@N02/6835999820",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "changes": "Cropped and resized"
+ },
+ "household": {
+  "label": "Household",
+  "alt": "Gloved hands cleaning a bathroom sink with a sponge and cleaning bottle",
+  "widths": [
+   420,
+   720
+  ],
+  "w": 720,
+  "h": 480,
+  "title": "Bathroom Cleaning",
+  "creator": "aqua.mech",
+  "creator_url": "https://www.flickr.com/photos/137169575@N04",
+  "source_url": "https://www.flickr.com/photos/137169575@N04/24776659480",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "changes": "Cropped and resized"
+ },
+ "beauty": {
+  "label": "Beauty",
+  "alt": "Make-up brushes, an eyeshadow palette and an eyelash curler on a white table",
+  "widths": [
+   420,
+   720
+  ],
+  "w": 720,
+  "h": 480,
+  "title": "Black make up palette and brush set - Credit to https://homegets.com/",
+  "creator": "homegets.com",
+  "creator_url": "https://www.flickr.com/photos/141436406@N04",
+  "source_url": "https://www.flickr.com/photos/141436406@N04/49774909951",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "changes": "Cropped and resized"
+ }
+}
