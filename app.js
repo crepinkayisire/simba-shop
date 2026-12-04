@@ -5,6 +5,11 @@
   const CATS = window.CATEGORIES, PRODUCTS = window.PRODUCTS, STORES = window.STORES;
   const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
   const catById = Object.fromEntries(CATS.map(c => [c.id, c]));
+  const subName = {}; CATS.forEach(c => c.subs.forEach(x => { subName[c.id + "/" + x.id] = x.name; }));
+  const subOf = p => subName[p.cat + "/" + p.sub] || "";
+  const AGE_RESTRICTED = new Set(["alcohol", "smoking"]);
+  const UNIT = { Kg: "per kg", Pck: "per pack", Bot: "per bottle" };
+  const PAGE = 48;
 
   const FREE_DELIVERY_MIN = 30000;
   const DELIVERY_FEE = 1500;
@@ -17,16 +22,16 @@
   // ---------- State ----------
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const state = {
-    cart: load("simba.cart", {}),
-    favs: load("simba.favs", []),
+    cart: load("simba.cart.v2", {}),
+    favs: load("simba.favs.v2", []),
     fulfil: load("simba.fulfil", { mode: "delivery", store: STORES[0] }),
     orders: load("simba.orders", []),
   };
   const DEFAULT_ADDRESS = "KG 123 St, Nyarutarama";
   if (!state.fulfil.address) state.fulfil.address = DEFAULT_ADDRESS;
   const save = () => {
-    localStorage.setItem("simba.cart", JSON.stringify(state.cart));
-    localStorage.setItem("simba.favs", JSON.stringify(state.favs));
+    localStorage.setItem("simba.cart.v2", JSON.stringify(state.cart));
+    localStorage.setItem("simba.favs.v2", JSON.stringify(state.favs));
     localStorage.setItem("simba.fulfil", JSON.stringify(state.fulfil));
     localStorage.setItem("simba.orders", JSON.stringify(state.orders));
   };
@@ -34,7 +39,6 @@
   // ---------- Helpers ----------
   const rwf = n => "RWF " + Math.round(n).toLocaleString("en-US");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const stars = r => "★".repeat(Math.round(r)) + "☆".repeat(5 - Math.round(r));
   const cartLines = () => Object.entries(state.cart).filter(([id]) => byId[id]).map(([id, qty]) => ({ p: byId[id], qty }));
   const cartCount = () => cartLines().reduce((a, l) => a + l.qty, 0);
   const subtotal = () => cartLines().reduce((a, l) => a + l.p.price * l.qty, 0);
@@ -61,12 +65,10 @@
 
   // ---------- Components ----------
   function badge(p) {
-    if (!p.badge) return "";
-    const cls = p.badge === "Rollback" ? "rollback" : p.badge === "Made in Rwanda" ? "rw" : "";
-    return `<span class="badge ${cls}">${esc(p.badge)}</span>`;
+    return AGE_RESTRICTED.has(p.cat) ? `<span class="badge adult" title="Sold to adults aged 18 and over only">18+</span>` : "";
   }
   function priceHtml(p) {
-    return `<div class="price ${p.was ? "now" : ""}">${p.was ? "<small>Now </small>" : ""}${rwf(p.price)}${p.was ? `<span class="was">${rwf(p.was)}</span>` : ""}</div>`;
+    return `<div class="price">${rwf(p.price)}${UNIT[p.unit] ? ` <small class="unit">${UNIT[p.unit]}</small>` : ""}</div>`;
   }
   function control(p) {
     const q = state.cart[p.id] || 0;
@@ -87,8 +89,7 @@
       ${badge(p)}
       ${priceHtml(p)}
       <a href="#/p/${p.id}" class="pname">${esc(p.name)}</a>
-      <div class="stars"><b>${stars(p.rating)}</b> ${p.reviews}</div>
-      <div class="ship"><b>Delivery</b> today · <b>Pickup</b> in 1 hr</div>
+      <div class="ship">${esc(subOf(p))}</div>
       <div class="add">${control(p)}</div>
     </article>`;
   }
@@ -98,82 +99,94 @@
 
   // ---------- Pages ----------
   function home() {
-    const rollbacks = PRODUCTS.filter(p => p.was);
-    const best = [...PRODUCTS].sort((a, b) => b.reviews - a.reviews).slice(0, 12);
-    const local = PRODUCTS.filter(p => p.badge === "Made in Rwanda" || ["fresh", "dairy"].includes(p.cat)).slice(0, 12);
+    const pick = (f, n = 12) => PRODUCTS.filter(f).slice(0, n);
     app.innerHTML = `
       <section class="hero">
-        <a class="tile yellow" href="#/c/fresh"><div><h3>Fresh from Rwandan farms</h3><p>Fruit & veg picked daily</p></div><span class="btn">Shop now</span><span class="big-emoji">🥑</span></a>
-        <div class="tile main"><div><h3>Groceries delivered in as little as 2 hours</h3><p>Free delivery on orders over ${rwf(FREE_DELIVERY_MIN)} across Kigali. Pay with MoMo, Airtel Money or card.</p></div><a href="#/deals" class="btn accent">Shop deals</a><span class="big-emoji">🛒</span></div>
-        <a class="tile blue" href="#/c/electronics"><div><h3>Tech for less</h3><p>TVs, speakers & more</p></div><span class="btn">Shop now</span><span class="big-emoji">📺</span></a>
-        <a class="tile green" href="#/c/pantry"><div><h3>Stock up the pantry</h3><p>Rice, flour, oil & beans</p></div><span class="btn">Shop now</span><span class="big-emoji">🍚</span></a>
-        <a class="tile pink" href="#/c/baby"><div><h3>Baby savings</h3><p>Diapers, wipes & formula</p></div><span class="btn">Shop now</span><span class="big-emoji">🍼</span></a>
+        <a class="tile yellow" href="#/c/fresh"><div><h3>Fresh vegetables & fruits</h3><p>Picked for you every day</p></div><span class="btn">Shop now</span><span class="big-emoji">🥑</span></a>
+        <div class="tile main"><div><h3>Groceries delivered in as little as 2 hours</h3><p>${PRODUCTS.length.toLocaleString("en-US")} products. Free delivery on orders over ${rwf(FREE_DELIVERY_MIN)} across Kigali. Pay with MoMo, Airtel Money or card.</p></div><a href="#/c/food" class="btn accent">Start shopping</a><span class="big-emoji">🛒</span></div>
+        <a class="tile blue" href="#/c/alcohol"><div><h3>Wines & spirits</h3><p>Wine, champagne, whisky & more</p></div><span class="btn">Shop now</span><span class="big-emoji">🍷</span></a>
+        <a class="tile green" href="#/c/cleaning"><div><h3>Home cleaning</h3><p>Detergents, tissues & more</p></div><span class="btn">Shop now</span><span class="big-emoji">🧽</span></a>
+        <a class="tile pink" href="#/c/cosmetics"><div><h3>Beauty & personal care</h3><p>Shower gels, lotions & more</p></div><span class="btn">Shop now</span><span class="big-emoji">🧴</span></a>
       </section>
       <section class="section">
         <div class="section-head"><h2>Shop by department</h2></div>
         <div class="cats">${CATS.map(c => `<a class="cat" href="#/c/${c.id}"><div class="bubble" style="background:${c.color}">${c.icon}</div><span>${c.name}</span></a>`).join("")}</div>
       </section>
-      ${shelf("🔥 Rollbacks & deals", rollbacks, "#/deals")}
-      ${shelf("Best sellers", best)}
-      ${shelf("Fresh & local picks", local, "#/c/fresh")}
+      ${shelf("Fresh vegetables & fruits", pick(p => p.cat === "fresh"), "#/c/fresh")}
+      ${shelf("Breakfast: tea, coffee & cereals", pick(p => ["tea", "coffee", "breakfast-cereals"].includes(p.sub)), "#/c/food?sub=breakfast-cereals")}
+      ${shelf("Juices & soft drinks", pick(p => p.cat === "drinks"), "#/c/drinks")}
+      ${shelf("Cleaning essentials", pick(p => p.cat === "cleaning"), "#/c/cleaning")}
     `;
   }
 
-  function listing(title, items, crumbs) {
-    const sort = listing.sort || "best";
+  function listing(title, items, crumbs, cat) {
+    const sort = listing.sort || "featured";
     const maxP = listing.maxP || "";
-    const deals = listing.deals || false;
-    let list = items.filter(p => (!maxP || p.price <= +maxP) && (!deals || p.was));
-    list = [...list].sort({
-      best: (a, b) => b.reviews - a.reviews,
+    const sub = listing.sub || "";
+    const shown = listing.shown || PAGE;
+    let list = items.filter(p => (!maxP || p.price <= +maxP) && (!sub || p.sub === sub));
+    if (sort !== "featured") list = [...list].sort({
       low: (a, b) => a.price - b.price,
       high: (a, b) => b.price - a.price,
-      rating: (a, b) => b.rating - a.rating,
+      name: (a, b) => a.name.localeCompare(b.name),
     }[sort]);
+    const c = cat && catById[cat];
     app.innerHTML = `
       <div class="crumbs"><a href="#/">Home</a> / ${crumbs}</div>
       <div class="listing">
-        <aside class="filters">
+        <details class="filters" id="filters">
+          <summary>Filters${sub || maxP ? " (on)" : ""}</summary>
+          ${c && c.subs.length > 1 ? `<h4>${esc(c.name)}</h4>
+            <label><input type="radio" name="sub" value="" ${!sub ? "checked" : ""}> All (${items.length})</label>
+            ${c.subs.map(x => `<label><input type="radio" name="sub" value="${x.id}" ${sub === x.id ? "checked" : ""}> ${esc(x.name)} <span class="count">${x.count}</span></label>`).join("")}` : ""}
           <h4>Department</h4>
-          ${CATS.map(c => `<label><a href="#/c/${c.id}">${c.icon} ${c.name}</a></label>`).join("")}
+          ${CATS.map(x => `<label><a href="#/c/${x.id}" ${x.id === cat ? 'class="on"' : ""}>${esc(x.name)}</a></label>`).join("")}
           <h4>Price</h4>
-          ${[["", "Any price"], ["2000", "Under RWF 2,000"], ["5000", "Under RWF 5,000"], ["10000", "Under RWF 10,000"], ["50000", "Under RWF 50,000"]]
+          ${[["", "Any price"], ["1000", "Under RWF 1,000"], ["5000", "Under RWF 5,000"], ["10000", "Under RWF 10,000"], ["50000", "Under RWF 50,000"]]
             .map(([v, l]) => `<label><input type="radio" name="maxp" value="${v}" ${maxP === v ? "checked" : ""}> ${l}</label>`).join("")}
-          <h4>Special offers</h4>
-          <label><input type="checkbox" id="dealsOnly" ${deals ? "checked" : ""}> Rollback only</label>
-        </aside>
+        </details>
         <div>
           <div class="list-head">
-            <h1>${title} <small style="font-weight:400;font-size:15px;color:var(--muted)">(${list.length} results)</small></h1>
+            <h1>${sub && c ? esc(subName[cat + "/" + sub] || title) : title} <small style="font-weight:400;font-size:15px;color:var(--muted)">(${list.length.toLocaleString("en-US")} results)</small></h1>
             <label>Sort by <select id="sortSel">
-              <option value="best">Best seller</option><option value="low">Price: low to high</option>
-              <option value="high">Price: high to low</option><option value="rating">Customer rating</option>
+              <option value="featured">Featured</option><option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option><option value="name">Name: A to Z</option>
             </select></label>
           </div>
-          ${list.length ? `<div class="grid">${list.map(card).join("")}</div>` : `<div class="empty"><h3>No results</h3><p>Try a different search or clear your filters.</p></div>`}
+          ${list.length ? `<div class="grid">${list.slice(0, shown).map(card).join("")}</div>
+            ${list.length > shown ? `<div class="more"><p>Showing ${shown} of ${list.length.toLocaleString("en-US")}</p><button class="btn" id="loadMore">Load more</button></div>` : ""}`
+            : `<div class="empty"><h3>No results</h3><p>Try a different search or clear your filters.</p></div>`}
         </div>
       </div>`;
+    $("#filters").open = window.matchMedia("(min-width: 1001px)").matches || listing.filtersOpen;
+    $("#filters").ontoggle = e => { listing.filtersOpen = e.target.open; };
     $("#sortSel").value = sort;
-    $("#sortSel").onchange = e => { listing.sort = e.target.value; render(); };
-    document.querySelectorAll('[name="maxp"]').forEach(r => r.onchange = e => { listing.maxP = e.target.value; render(); });
-    $("#dealsOnly").onchange = e => { listing.deals = e.target.checked; render(); };
+    $("#sortSel").onchange = e => { listing.sort = e.target.value; listing.shown = 0; render(); };
+    document.querySelectorAll('[name="maxp"]').forEach(r => r.onchange = e => { listing.maxP = e.target.value; listing.shown = 0; render(); });
+    document.querySelectorAll('[name="sub"]').forEach(r => r.onchange = e => {
+      location.hash = `#/c/${cat}` + (e.target.value ? `?sub=${e.target.value}` : "");
+    });
+    const more = $("#loadMore");
+    if (more) more.onclick = () => { const y = window.scrollY; listing.shown = shown + PAGE; render(); window.scrollTo(0, y); };
   }
 
   function product(id) {
     const p = byId[id];
     if (!p) return notFound();
     const c = catById[p.cat];
-    const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id);
+    let related = PRODUCTS.filter(x => x.sub === p.sub && x.cat === p.cat && x.id !== p.id);
+    if (related.length < 4) related = related.concat(PRODUCTS.filter(x => x.cat === p.cat && x.sub !== p.sub)).slice(0, 12);
+    related = related.slice(0, 12);
     app.innerHTML = `
-      <div class="crumbs"><a href="#/">Home</a> / <a href="#/c/${c.id}">${c.name}</a> / ${esc(p.name)}</div>
+      <div class="crumbs"><a href="#/">Home</a> / <a href="#/c/${c.id}">${esc(c.name)}</a> / <a href="#/c/${c.id}?sub=${p.sub}">${esc(subOf(p))}</a> / ${esc(p.name)}</div>
       <div class="pdp">
         <div class="gallery" style="background:${c.color}">${p.icon}</div>
         <div class="info">
           ${badge(p)}
           <h1>${esc(p.name)}</h1>
-          <div class="stars"><b>${stars(p.rating)}</b> ${p.rating} (${p.reviews} reviews)</div>
+          <div class="ship">Item #${p.id} · ${esc(subOf(p))}</div>
           ${priceHtml(p)}
-          ${p.was ? `<div class="save">You save ${rwf(p.was - p.price)}</div>` : ""}
+          ${AGE_RESTRICTED.has(p.cat) ? `<div class="ship">Sold to adults aged 18 and over only. ID may be checked on delivery or pickup.</div>` : ""}
           <b>How do you want your item?</b>
           <div class="fulfil">${Object.entries(FULFIL).map(([k, f]) => `<div class="${state.fulfil.mode === k ? "sel" : ""}">${f.icon}<br><b>${f.label}</b><br>${f.note}</div>`).join("")}</div>
           <div class="ship">Sold and fulfilled by <b>Simba Supermarket</b> · ${esc(state.fulfil.store)}</div>
@@ -330,15 +343,21 @@
     const h = location.hash.slice(1) || "/";
     const [path, query = ""] = h.split("?");
     const parts = path.split("/").filter(Boolean);
-    if (path !== lastRoute) { listing.sort = listing.maxP = listing.deals = undefined; lastRoute = path; window.scrollTo(0, 0); }
+    const sub = new URLSearchParams(query).get("sub") || "";
+    if (h !== lastRoute) { if (path !== lastRoute.split("?")[0]) { listing.sort = listing.maxP = undefined; } listing.shown = 0; lastRoute = h; window.scrollTo(0, 0); }
+    listing.sub = sub;
 
     if (!parts.length) home();
-    else if (parts[0] === "c" && catById[parts[1]]) { const c = catById[parts[1]]; listing(c.name, PRODUCTS.filter(p => p.cat === c.id), c.name); }
-    else if (parts[0] === "deals") listing("Rollbacks & deals", PRODUCTS.filter(p => p.was), "Deals");
+    else if (parts[0] === "c" && catById[parts[1]]) {
+      const c = catById[parts[1]];
+      const crumbs = sub ? `<a href="#/c/${c.id}">${esc(c.name)}</a> / ${esc(subName[c.id + "/" + sub] || "")}` : esc(c.name);
+      listing(esc(c.name), PRODUCTS.filter(p => p.cat === c.id), crumbs, c.id);
+    }
     else if (parts[0] === "search") {
       const q = new URLSearchParams(query).get("q") || "";
       const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-      const res = PRODUCTS.filter(p => { const hay = (p.name + " " + catById[p.cat].name).toLowerCase(); return terms.every(t => hay.includes(t)); });
+      const res = PRODUCTS.filter(p => { const hay = (p.name + " " + catById[p.cat].name + " " + subOf(p)).toLowerCase(); return terms.every(t => hay.includes(t)); });
+      listing.sub = "";
       listing(`Results for "${esc(q)}"`, res, "Search");
       $("#searchInput").value = q;
     }
@@ -379,8 +398,8 @@
   };
 
   // Departments drawer + subnav
-  $("#deptList").innerHTML = CATS.map(c => `<li><a href="#/c/${c.id}" data-close>${c.icon} ${c.name}</a></li>`).join("");
-  $("#subnav").innerHTML = `<a href="#/deals">Deals</a>` + CATS.slice(0, 8).map(c => `<a href="#/c/${c.id}">${c.name}</a>`).join("");
+  $("#deptList").innerHTML = CATS.map(c => `<li><a href="#/c/${c.id}" data-close>${c.icon} ${esc(c.name)} <span class="count">${c.subs.reduce((a, x) => a + x.count, 0)}</span></a></li>`).join("");
+  $("#subnav").innerHTML = CATS.map(c => `<a href="#/c/${c.id}">${esc(c.name)}</a>`).join("");
   const overlay = $("#overlay");
   function closeAll() { document.querySelectorAll(".drawer,.modal").forEach(x => x.classList.remove("on")); overlay.classList.remove("on"); }
   overlay.onclick = closeAll;

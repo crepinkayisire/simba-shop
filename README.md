@@ -17,12 +17,16 @@ Open `index.html` in a browser, or serve the folder:
 - Responsive layout for mobile, tablet and desktop. The cart is saved in the browser (localStorage).
 
 ## Files
-- `products.js` – catalog, categories, store list (**placeholder data: replace with real products, prices, photos and branches**)
+- `products.js` – the catalog: 1,879 products in 11 departments and 110 subcategories, generated from the Google Sheet
+  **Simba Supermarket Catalog (Dec 2026)** (Catalog tab). Don't edit by hand. To refresh it, download the Catalog tab
+  and run `python3 tools/build_catalog.py <export.json> products.js`. The script expects the Sheets API values JSON
+  (`{"values": [[...], ...]}`). Category/subcategory display names are tidied in the script (e.g. "Alcoholic Drinkings" → "Alcoholic Drinks").
+  Store branches are still placeholders.
 - `styles.css` – brand colours are variables at the top (`--brand`, `--accent`…)
 - `app.js` – pages, cart and checkout logic
 
 ## To go live you'll need
-1. **Real product data and photos.** Load them from Simba's inventory/POS system through an API. Each product's `icon` emoji becomes an `<img>`.
+1. **Product photos.** The sheet has no images, so products show a picture per subcategory. Add an image URL column and the card's `icon` becomes an `<img>`.
 2. **A backend** (e.g. Node/Express, Django or Laravel) for products, stock, orders and customer accounts.
 3. **Payments:** MTN MoMo API, Airtel Money API, and a card gateway (e.g. Flutterwave or DPO). See the `TODO` in `checkout()` in `app.js`.
 4. **SMS notifications** for order updates, and an admin dashboard for staff to pick and dispatch orders.
