@@ -28,6 +28,7 @@
     cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6.2"/>',
     check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>',
     chev: '<path d="m9 6 6 6-6 6"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>',
   };
   const CAT_ICON = {
     fresh: '<path d="M12 7c-3-2-8-1-8 5 0 4 3 9 6 9 1 0 1.5-.5 2-.5s1 .5 2 .5c3 0 6-5 6-9 0-6-5-7-8-5z"/><path d="M12 7c0-2 1-4 3-4"/>',
@@ -225,55 +226,109 @@
     `;
   }
 
+  const PRICE_BANDS = [["", "Any price"], ["1000", "Under RWF 1,000"], ["5000", "Under RWF 5,000"], ["10000", "Under RWF 10,000"], ["50000", "Under RWF 50,000"]];
+  const SUB_PREVIEW = 8;
+  const FILTER_PANEL = window.matchMedia("(max-width: 1000px)");
+  const chev = svg('<path d="m6 9 6 6 6-6"/>', 18, "i chev");
+
   function listing(title, items, crumbs, cat) {
     const sort = listing.sort || "featured";
     const maxP = listing.maxP || "";
     const sub = listing.sub || "";
+    const fcat = !cat && catById[listing.fcat] ? listing.fcat : "";
     const shown = listing.shown || PAGE;
-    let list = items.filter(p => (!maxP || p.price <= +maxP) && (!sub || p.sub === sub));
+    const c = cat && catById[cat];
+    const scoped = items.filter(p => (!sub || p.sub === sub) && (!fcat || p.cat === fcat));   // before price
+    let list = scoped.filter(p => !maxP || p.price <= +maxP);
     if (sort !== "featured") list = [...list].sort({
       low: (a, b) => a.price - b.price,
       high: (a, b) => b.price - a.price,
       name: (a, b) => a.title.localeCompare(b.title),
     }[sort]);
-    const c = cat && catById[cat];
+    const n = list.length.toLocaleString("en-US");
+    const base = c ? `#/c/${c.id}` : "";
+
+    // Active filters as removable chips
+    const chips = [];
+    if (sub && c) chips.push(`<a class="chip" href="${base}">${esc(subName[cat + "/" + sub])}<span class="sr-only">: remove filter</span>${svg(ICON.x, 14)}</a>`);
+    if (fcat) chips.push(`<button type="button" class="chip" data-clear="fcat">${esc(catById[fcat].short)}<span class="sr-only">: remove filter</span>${svg(ICON.x, 14)}</button>`);
+    if (maxP) chips.push(`<button type="button" class="chip" data-clear="maxp">${PRICE_BANDS.find(b => b[0] === maxP)[1]}<span class="sr-only">: remove filter</span>${svg(ICON.x, 14)}</button>`);
+    const active = chips.length;
+
+    const sec = (key, heading, body, open = true) => `<section class="f-sec"><details ${listing.closed && listing.closed[key] ? "" : open ? "open" : ""} data-sec="${key}"><summary><h3>${heading}</h3>${chev}</summary><div class="f-body">${body}</div></details></section>`;
+    let catSec = "";
+    if (c && c.subs.length > 1) {
+      const idx = c.subs.findIndex(x => x.id === sub);
+      const showAll = listing.allSubs || idx >= SUB_PREVIEW;
+      const subs = showAll ? c.subs : c.subs.slice(0, SUB_PREVIEW);
+      catSec = sec("cat", "Category", `<ul class="f-list">
+          <li><a href="${base}" ${!sub ? 'aria-current="page"' : ""}><span>All ${esc(c.short)}</span><span class="count">${items.length.toLocaleString("en-US")}</span></a></li>
+          ${subs.map(x => `<li><a href="${base}?sub=${x.id}" ${sub === x.id ? 'aria-current="page"' : ""}><span>${esc(x.name)}</span><span class="count">${x.count}</span></a></li>`).join("")}
+        </ul>
+        ${c.subs.length > SUB_PREVIEW ? `<button type="button" class="link f-more" id="moreSubs" aria-expanded="${showAll}">${showAll ? "Show fewer" : `Show all ${c.subs.length}`}</button>` : ""}`);
+    } else if (!c) {
+      const counts = {}; items.forEach(p => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+      const present = CATS.filter(x => counts[x.id]);
+      if (present.length > 1) catSec = sec("dept", "Department", `<ul class="f-list">
+          <li><button type="button" data-fcat="" aria-pressed="${!fcat}"><span>All departments</span><span class="count">${items.length}</span></button></li>
+          ${present.map(x => `<li><button type="button" data-fcat="${x.id}" aria-pressed="${fcat === x.id}"><span>${esc(x.short)}</span><span class="count">${counts[x.id]}</span></button></li>`).join("")}</ul>`);
+    }
+    const priceSec = sec("price", "Price", `<fieldset><legend class="sr-only">Price</legend>${PRICE_BANDS.map(([v, l]) => {
+        const k = v ? scoped.filter(p => p.price <= +v).length : scoped.length;
+        return `<label class="f-radio ${!k ? "dim" : ""}"><input type="radio" name="maxp" value="${v}" ${maxP === v ? "checked" : ""}><span>${l}</span><span class="count">${k.toLocaleString("en-US")}</span></label>`;
+      }).join("")}</fieldset>`);
+    const deptSec = sec("depts", "All departments", `<ul class="f-list f-depts">${CATS.map(x => `<li><a href="#/c/${x.id}" ${x.id === cat ? 'aria-current="page"' : ""}>${catIcon(x.id, 20)}<span>${esc(x.short)}</span></a></li>`).join("")}</ul>`, !c);
+
     app.innerHTML = `
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> / ${crumbs}</nav>
       <div class="listing">
-        <details class="filters" id="filters">
-          <summary>Filters${sub || maxP ? " (on)" : ""}</summary>
-          ${c && c.subs.length > 1 ? `<fieldset><legend>${esc(c.short)}</legend>
-            <label><input type="radio" name="sub" value="" ${!sub ? "checked" : ""}> All (${items.length})</label>
-            ${c.subs.map(x => `<label><input type="radio" name="sub" value="${x.id}" ${sub === x.id ? "checked" : ""}> ${esc(x.name)} <span class="count">${x.count}</span></label>`).join("")}</fieldset>` : ""}
-          <fieldset><legend>Price</legend>
-          ${[["", "Any price"], ["1000", "Under RWF 1,000"], ["5000", "Under RWF 5,000"], ["10000", "Under RWF 10,000"], ["50000", "Under RWF 50,000"]]
-            .map(([v, l]) => `<label><input type="radio" name="maxp" value="${v}" ${maxP === v ? "checked" : ""}> ${l}</label>`).join("")}</fieldset>
-          <h4>Departments</h4>
-          ${CATS.map(x => `<a class="flink ${x.id === cat ? "on" : ""}" href="#/c/${x.id}" ${x.id === cat ? 'aria-current="page"' : ""}>${esc(x.short)}</a>`).join("")}
-        </details>
-        <div>
+        <aside class="filters" id="filters" aria-labelledby="filtersTitle">
+          <div class="f-head"><h2 id="filtersTitle">Filters</h2>
+            ${active ? `<button type="button" class="link" data-clear="all">Clear all</button>` : ""}
+            <button type="button" class="x f-close" data-close aria-label="Close filters">✕</button></div>
+          ${active ? `<div class="chips" aria-label="Active filters">${chips.join("")}</div>` : ""}
+          ${catSec}${priceSec}${deptSec}
+          <div class="f-foot"><button type="button" class="btn primary block" data-close>Show ${n} result${list.length === 1 ? "" : "s"}</button></div>
+        </aside>
+        <div class="results">
           <div class="list-head">
-            <h1>${sub && c ? esc(subName[cat + "/" + sub] || title) : title} <small>(${list.length.toLocaleString("en-US")} results)</small></h1>
-            <label>Sort by <select id="sortSel">
-              <option value="featured">Featured</option><option value="low">Price: low to high</option>
-              <option value="high">Price: high to low</option><option value="name">Name: A to Z</option>
-            </select></label>
+            <h1>${sub && c ? esc(subName[cat + "/" + sub] || title) : title} <small>(${n} results)</small></h1>
+            <div class="list-tools">
+              <button type="button" class="btn filters-btn" id="filtersBtn" aria-controls="filters" aria-expanded="false">${svg('<path d="M4 6h16M7 12h10M10 18h4"/>', 18)}Filters${active ? ` <span class="badge-n">${active}</span>` : ""}</button>
+              <label>Sort by <select id="sortSel">
+                <option value="featured">Featured</option><option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option><option value="name">Name: A to Z</option>
+              </select></label>
+            </div>
           </div>
+          ${c && c.subs.length > 1 ? `<nav class="subchips" aria-label="${esc(c.short)} categories"><a href="${base}" ${!sub ? 'aria-current="page"' : ""}>All</a>${c.subs.map(x => `<a href="${base}?sub=${x.id}" ${sub === x.id ? 'aria-current="page"' : ""}>${esc(x.name)}</a>`).join("")}</nav>` : ""}
           ${list.length ? `<div class="grid">${list.slice(0, shown).map(p => card(p)).join("")}</div>
-            ${list.length > shown ? `<div class="more"><p>Showing ${shown} of ${list.length.toLocaleString("en-US")}</p><button class="btn" id="loadMore">Load more</button></div>` : ""}`
-            : `<div class="empty"><h2>No results</h2><p>Try a different search or clear your filters.</p></div>`}
+            ${list.length > shown ? `<div class="more"><p>Showing ${shown} of ${n}</p><button class="btn" id="loadMore">Load more</button></div>` : ""}`
+            : `<div class="empty"><h2>No results</h2><p>Try a different search or clear your filters.</p>${active ? `<button type="button" class="btn" data-clear="all">Clear filters</button>` : ""}</div>`}
         </div>
       </div>`;
-    $("#filters").open = window.matchMedia("(min-width: 1001px)").matches || listing.filtersOpen;
-    $("#filters").ontoggle = e => { listing.filtersOpen = e.target.open; };
+
+    const aside = $("#filters");
+    const cur = app.querySelector('.subchips [aria-current]'); if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+    aside.querySelectorAll("details[data-sec]").forEach(d => d.ontoggle = () => { listing.closed = { ...listing.closed, [d.dataset.sec]: !d.open }; });
     $("#sortSel").value = sort;
     $("#sortSel").onchange = e => { listing.sort = e.target.value; listing.shown = 0; render(); };
-    document.querySelectorAll('[name="maxp"]').forEach(r => r.onchange = e => { listing.maxP = e.target.value; listing.shown = 0; render(); $(`[name="maxp"][value="${e.target.value}"]`).focus(); });
-    document.querySelectorAll('[name="sub"]').forEach(r => r.onchange = e => {
-      location.hash = `#/c/${cat}` + (e.target.value ? `?sub=${e.target.value}` : "");
+    const refocus = sel => { const el = $(sel); el && el.focus(); };
+    aside.querySelectorAll('[name="maxp"]').forEach(r => r.onchange = e => { listing.maxP = e.target.value; listing.shown = 0; render(); refocus(`#filters [name="maxp"][value="${e.target.value}"]`); });
+    aside.querySelectorAll("[data-fcat]").forEach(b => b.onclick = () => { listing.fcat = b.dataset.fcat; listing.shown = 0; render(); refocus(`#filters [data-fcat="${b.dataset.fcat}"]`); });
+    const more = $("#moreSubs");
+    if (more) more.onclick = () => { listing.allSubs = !listing.allSubs; render(); refocus("#moreSubs"); };
+    app.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => {
+      const k = b.dataset.clear;
+      if (k === "maxp" || k === "all") listing.maxP = "";
+      if (k === "fcat" || k === "all") listing.fcat = "";
+      listing.shown = 0;
+      if (k === "all" && sub) location.hash = base; else { render(); refocus(listing.panelOpen ? "#filters .f-close" : "#filtersTitle"); }
     });
-    const more = $("#loadMore");
-    if (more) more.onclick = () => {
+    $("#filtersBtn").onclick = e => { listing.panelOpen = true; openPanel(aside, e.currentTarget); };
+    if (listing.panelOpen && FILTER_PANEL.matches) openPanel(aside, $("#filtersBtn"), false);
+    const loadMore = $("#loadMore");
+    if (loadMore) loadMore.onclick = () => {
       const y = window.scrollY; listing.shown = shown + PAGE; render(); window.scrollTo(0, y);
       const next = app.querySelectorAll(".grid .card")[shown]; next && next.querySelector(".pname a").focus({ preventScroll: true });
     };
@@ -461,7 +516,7 @@
     const parts = path.split("/").filter(Boolean);
     const sub = new URLSearchParams(query).get("sub") || "";
     const routeChanged = h !== lastRoute;
-    if (routeChanged) { if (path !== lastRoute.split("?")[0]) { listing.sort = listing.maxP = undefined; } listing.shown = 0; window.scrollTo(0, 0); }
+    if (routeChanged) { if (path !== lastRoute.split("?")[0]) { if ($(".filters.on")) closeAll(false); listing.sort = listing.maxP = undefined; listing.allSubs = false; listing.panelOpen = false; } listing.fcat = ""; listing.shown = 0; window.scrollTo(0, 0); }
     listing.sub = sub;
     document.body.classList.toggle("is-home", !parts.length);
 
@@ -536,24 +591,37 @@
   // Drawer / modal open-close with focus management
   const overlay = $("#overlay");
   let opener = null;
-  const page = () => [$(".header"), app, $(".footer"), $(".skip")];
-  function openPanel(el, from) {
+  // Panels (departments drawer, delivery dialog, mobile filters). While one is open, everything
+  // else on the page is made inert so keyboard and screen-reader focus stays inside it.
+  const PANELS = ".drawer.on,.modal.on,.filters.on";
+  let inerted = [];
+  function inertOutside(el) {
+    for (let node = el; node && node !== document.body; node = node.parentElement)
+      for (const sib of node.parentElement.children)
+        if (sib !== node && !sib.hasAttribute("inert") && !["SCRIPT", "STYLE"].includes(sib.tagName) && sib.id !== "overlay") { sib.setAttribute("inert", ""); inerted.push(sib); }
+  }
+  function openPanel(el, from, focus = true) {
     closeAll(false);
     opener = from || document.activeElement;
-    el.classList.add("on"); el.removeAttribute("inert"); el.setAttribute("aria-hidden", "false");
-    overlay.classList.add("on"); page().forEach(x => x.setAttribute("inert", ""));
+    el.classList.add("on");
+    if (!el.classList.contains("filters")) { el.removeAttribute("inert"); el.setAttribute("aria-hidden", "false"); }
+    else { el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); listing.panelOpen = true; }
+    overlay.classList.add("on"); inertOutside(el);
     document.querySelectorAll(`[aria-controls="${el.id}"][aria-expanded]`).forEach(b => b.setAttribute("aria-expanded", "true"));
-    (el.querySelector(".x") || el).focus();
+    if (focus) (el.querySelector(".x") || el).focus();
   }
   function closeAll(restore = true) {
-    const wasOpen = document.querySelector(".drawer.on,.modal.on");
+    const wasOpen = document.querySelector(PANELS);
     document.querySelectorAll(".drawer,.modal").forEach(x => { x.classList.remove("on"); x.setAttribute("inert", ""); x.setAttribute("aria-hidden", "true"); });
+    document.querySelectorAll(".filters").forEach(x => { x.classList.remove("on"); x.removeAttribute("role"); x.removeAttribute("aria-modal"); });
+    listing.panelOpen = false;
     document.querySelectorAll("[aria-expanded][aria-controls]").forEach(b => b.setAttribute("aria-expanded", "false"));
-    overlay.classList.remove("on"); page().forEach(x => x.removeAttribute("inert"));
+    overlay.classList.remove("on"); inerted.forEach(x => x.removeAttribute("inert")); inerted = [];
     if (wasOpen && restore && opener && document.contains(opener)) opener.focus();
   }
+  FILTER_PANEL.addEventListener("change", () => { if (!FILTER_PANEL.matches && $(".filters.on")) closeAll(false); });
   overlay.onclick = () => closeAll();
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(".drawer.on,.modal.on")) closeAll(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(PANELS)) closeAll(); });
   $("#deptBtn").onclick = e => openPanel($("#deptDrawer"), e.currentTarget);
   $("#menuBtn").onclick = e => openPanel($("#deptDrawer"), e.currentTarget);
   $("#deptList").addEventListener("click", e => { if (e.target.closest("a[data-close]")) opener = null; });

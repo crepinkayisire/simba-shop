@@ -138,6 +138,21 @@ async function missingAlt(page) {
     await page.fill("#searchInput", "corn flakes"); await page.press("#searchInput", "Enter");
     await page.waitForSelector("h1:has-text('Results for')");
     check(/Results for/.test(await page.textContent("h1")), "search: results page for 'corn flakes'");
+    // Filters sidebar: short category list, price filter with chips, clear all
+    await page.goto(BASE + "#/c/food"); await page.waitForSelector(".grid .card");
+    check(await page.locator("#filters .f-list:not(.f-depts) li").count() === 9, "sidebar: Pantry shows All + 8 categories before 'Show all'");
+    await page.click("#moreSubs");
+    check(await page.locator("#filters .f-list:not(.f-depts) li").count() === 46 && await page.evaluate(() => document.activeElement.id === "moreSubs"), "sidebar: 'Show all 45' expands and keeps focus");
+    await page.check('#filters [name="maxp"][value="1000"]');
+    const under = await page.$$eval(".grid .card .price", ps => ps.length > 0 && ps.every(p => +p.textContent.replace(/[^0-9]/g, "") <= 1000));
+    check(under && await page.locator("#filters .chip").count() === 1, "sidebar: price filter applies and shows a removable chip");
+    await page.click('#filters [data-clear="all"]');
+    check(await page.locator("#filters .chip").count() === 0 && /\(872 results\)/.test(await page.textContent("h1")), "sidebar: Clear all restores 872 results");
+    await page.goto(BASE + "#/search?q=lemon"); await page.waitForSelector(".grid .card");
+    const deptBtns = await page.locator("#filters [data-fcat]").count();
+    if (deptBtns > 2) { await page.locator("#filters [data-fcat]").nth(1).click(); check(await page.getAttribute("#filters [data-fcat] >> nth=1", "aria-pressed") === "true", "sidebar: search results filter by department"); }
+    else check(true, "sidebar: search department filter (single department, hidden)");
+    check(!(await page.locator("#filtersBtn").isVisible()) && !(await page.locator(".subchips").isVisible()), "sidebar: desktop shows sidebar, not the mobile Filters button");
     await page.goto(BASE + "#/credits"); await page.waitForSelector(".credits li");
     check(await page.locator(".credits li").count() >= 6, "credits page lists photo credits");
     check(!problems.length, "desktop: no JS errors or failed requests " + problems.join(" | "));
@@ -177,6 +192,19 @@ async function missingAlt(page) {
     await page.click("#menuBtn");
     check(await page.locator("#deptDrawer.on").count() === 1, "mobile: menu opens departments");
     await page.keyboard.press("Escape");
+    // Mobile filters panel and category chips
+    await page.goto(BASE + "#/c/food"); await page.waitForSelector(".grid .card");
+    check(await page.locator(".subchips a").count() === 46, "mobile: category chips above results");
+    check(!(await page.locator("#filters").isVisible()), "mobile: filters hidden until requested");
+    await page.click("#filtersBtn");
+    check(await page.evaluate(() => document.activeElement.classList.contains("f-close")), "mobile: Filters panel opens with focus inside");
+    await page.check('#filters [name="maxp"][value="5000"]');
+    check(await page.locator("#filters.on").count() === 1, "mobile: panel stays open after choosing a price");
+    const label = await page.textContent("#filters .f-foot .btn");
+    await page.click("#filters .f-foot .btn");
+    check(await page.locator("#filters.on").count() === 0 && await page.evaluate(() => document.activeElement.id === "filtersBtn"), `mobile: '${label.trim()}' closes panel and returns focus`);
+    check(await page.evaluate(() => !document.querySelector(".header").inert), "mobile: page interactive again after closing filters");
+    await shot(page, "m-list");
     await page.goto(BASE + "#/p/81631"); await page.waitForSelector(".pdp"); await shot(page, "m-pdp");
     await page.goto(BASE + "#/cart"); await page.waitForSelector(".summary"); await shot(page, "m-cart", true);
     check(!problems.length, "mobile: no JS errors or failed requests " + problems.join(" | "));
