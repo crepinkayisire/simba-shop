@@ -4,19 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Simba Supermarket – Shop Online | Groceries Delivered in Kigali</title>
-  <link rel="icon" href="lion.png?v=202612041604" />
-  <link rel="stylesheet" href="styles.css?v=202612041604" />
+  <link rel="icon" href="lion.png?v=202612041607" />
+  <link rel="stylesheet" href="styles.css?v=202612041607" />
 </head>
 <body>
   <!-- Top header -->
   <header class="header">
     <div class="header-inner">
       <a href="#/" class="logo" aria-label="Simba Supermarket home">
-        <img class="logo-mark" src="lion-white.png?v=202612041604" alt="" />
+        <img class="logo-mark" src="lion-white.png?v=202612041607" alt="" />
         <span class="logo-text">simba<small>supermarket</small></span>
       </a>
 
-      <button class="pill header-btn hide-sm" id="deptBtn">☰ Departments</button>
+      <button class="deliv" id="deliveryBtn" aria-label="Choose delivery or pickup">
+        <span class="ic">🚚</span>
+        <div><small>How do you want your items?</small><b id="deliveryLabel">Delivery · Kigali</b></div>
+        <span class="chev">▾</span>
+      </button>
 
       <form class="search" id="searchForm" role="search">
         <input id="searchInput" type="search" placeholder="Search everything at Simba online and in store" autocomplete="off" />
@@ -32,9 +36,7 @@
     </div>
 
     <div class="subbar">
-      <button class="pill subbar-pill" id="deliveryBtn">
-        🚚 <span>How do you want your items? <b id="deliveryLabel">Delivery · Kigali</b></span> ▾
-      </button>
+      <button class="dept-btn" id="deptBtn">☰ Departments</button>
       <nav class="subnav" id="subnav"></nav>
     </div>
   </header>
@@ -73,7 +75,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="products.js?v=202612041604"></script>
-  <script src="app.js?v=202612041604"></script>
+  <script src="products.js?v=202612041607"></script>
+  <script src="app.js?v=202612041607"></script>
 </body>
 </html>
