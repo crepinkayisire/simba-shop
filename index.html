@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simba Supermarket – Shop Online | Groceries Delivered in Kigali</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#/" class="logo" aria-label="Simba Supermarket home">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">simba<small>supermarket</small></span>
+      </a>
+
+      <button class="pill header-btn hide-sm" id="deptBtn">☰ Departments</button>
+
+      <form class="search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search everything at Simba online and in store" autocomplete="off" />
+        <button type="submit" aria-label="Search">🔍</button>
+      </form>
+
+      <a href="#/account" class="header-link hide-sm"><span>♡</span><div><small>Reorder</small><b>My Items</b></div></a>
+      <a href="#/account" class="header-link hide-sm"><span>👤</span><div><small>Sign In</small><b>Account</b></div></a>
+      <a href="#/cart" class="header-link cart-link" aria-label="Cart">
+        <span class="cart-icon">🛒<em id="cartCount">0</em></span>
+        <div><b id="cartTotalHeader">RWF 0</b></div>
+      </a>
+    </div>
+
+    <div class="subbar">
+      <button class="pill subbar-pill" id="deliveryBtn">
+        🚚 <span>How do you want your items? <b id="deliveryLabel">Delivery · Kigali</b></span> ▾
+      </button>
+      <nav class="subnav" id="subnav"></nav>
+    </div>
+  </header>
+
+  <!-- Departments drawer -->
+  <aside class="drawer left" id="deptDrawer" aria-hidden="true">
+    <div class="drawer-head"><b>All Departments</b><button class="x" data-close>✕</button></div>
+    <ul id="deptList" class="dept-list"></ul>
+  </aside>
+
+  <!-- Delivery options modal -->
+  <div class="modal" id="deliveryModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="drawer-head"><b>How do you want your items?</b><button class="x" data-close>✕</button></div>
+      <div class="fulfil-options" id="fulfilOptions"></div>
+      <label class="field">Store / delivery area
+        <select id="storeSelect"></select>
+      </label>
+      <button class="btn primary block" data-close>Save</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <main id="app" class="app"></main>
+
+  <footer class="footer">
+    <div class="feedback">We'd love to hear what you think! <button class="pill">Give feedback</button></div>
+    <div class="footer-links">
+      <a href="#/">All Departments</a><a href="#/">Store Directory</a><a href="#/">Careers</a>
+      <a href="#/">Our Company</a><a href="#/">Delivery Areas</a><a href="#/">Help</a>
+      <a href="#/">Returns Policy</a><a href="#/">Privacy</a><a href="#/">Terms of Use</a>
+    </div>
+    <p class="copy">© 2026 Simba Supermarket, Kigali, Rwanda. All rights reserved.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
