@@ -118,7 +118,8 @@
     return AGE_RESTRICTED.has(p.cat) ? `<span class="badge adult" title="Sold to adults aged 18 and over only">18+</span>` : "";
   }
   function priceHtml(p) {
-    return `<div class="price">${rwf(p.price)}${byKg(p) ? `<span class="per"><span aria-hidden="true">/kg</span><span class="sr-only"> per kg</span></span>` : ""}</div>`;
+    const fig = Math.round(p.price).toLocaleString("en-US");
+    return `<div class="price"><span class="cur">RWF</span> ${fig}${byKg(p) ? `<span class="per"><span aria-hidden="true">/kg</span><span class="sr-only"> per kg</span></span>` : ""}</div>`;
   }
   function sizeText(p) {
     if (byKg(p)) return p.size ? `${p.size} · price per kg` : "Price per kg";
@@ -285,7 +286,7 @@
         <aside class="filters" id="filters" aria-labelledby="filtersTitle">
           <div class="f-head"><h2 id="filtersTitle">Filters</h2>
             ${active ? `<button type="button" class="link" data-clear="all">Clear all</button>` : ""}
-            <button type="button" class="x f-close" data-close aria-label="Close filters">✕</button></div>
+            <button type="button" class="x f-close" data-close aria-label="Close filters">${svg(ICON.x, 20)}</button></div>
           ${active ? `<div class="chips" aria-label="Active filters">${chips.join("")}</div>` : ""}
           ${catSec}${priceSec}${deptSec}
           <div class="f-foot"><button type="button" class="btn primary block" data-close>Show ${n} result${list.length === 1 ? "" : "s"}</button></div>
@@ -388,7 +389,7 @@
         </div>
         <div class="panel summary">
           <a class="btn primary block" href="#/checkout">Continue to checkout</a>
-          ${state.fulfil.mode !== "pickup" ? `<div class="progress">${left ? `Add <b>${rwf(left)}</b> more for free delivery` : "You've unlocked <b>free delivery</b>"}<div class="bar" role="progressbar" aria-label="Progress to free delivery" aria-valuemin="0" aria-valuemax="${FREE_DELIVERY_MIN}" aria-valuenow="${Math.min(sub, FREE_DELIVERY_MIN)}"><i style="width:${Math.min(100, sub / FREE_DELIVERY_MIN * 100)}%"></i></div></div>` : ""}
+          ${state.fulfil.mode !== "pickup" ? `<div class="progress">${left ? `Add <b>${rwf(left)}</b> more for free delivery` : "Your order qualifies for <b>free delivery</b>"}<div class="bar" role="progressbar" aria-label="Progress to free delivery" aria-valuemin="0" aria-valuemax="${FREE_DELIVERY_MIN}" aria-valuenow="${Math.min(sub, FREE_DELIVERY_MIN)}"><i style="width:${Math.min(100, sub / FREE_DELIVERY_MIN * 100)}%"></i></div></div>` : ""}
           ${summaryRows()}
           ${payBadges()}
         </div>
@@ -476,7 +477,7 @@
     const o = state.orders.find(x => x.id === id);
     if (!o) return notFound();
     app.innerHTML = `<div class="panel success">
-      <div class="check">${svg(ICON.check, 64)}</div><h1>Thanks for shopping with Simba!</h1>
+      <div class="check">${svg(ICON.check, 64)}</div><h1>Order placed</h1><p>Thanks for shopping with Simba.</p>
       <p>Order <b>${o.id}</b> · ${o.items.length} items · <b>${rwf(o.total)}</b></p>
       <p>${FULFIL[o.mode].label}${o.slot ? " · " + esc(o.slot) : ""} · ${esc(o.store)}</p>
       <p class="ship">${["momo", "airtel"].includes(o.pay) ? "Check your phone to approve the mobile money payment." : "We'll send updates by SMS."}</p>
