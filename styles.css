@@ -188,32 +188,47 @@ b, strong { font-weight: 700; }
 .dot[aria-current="true"]::before { background: #fff; width: 22px; }
 .hero-side { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; }
 .hero-side.on-mob { display: none; }
-.pcard { position: relative; overflow: hidden; border-radius: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; min-height: 212px; }
-.pcard.yellow { background: linear-gradient(120deg, #ffe58a, #ffd54f); }
-.pcard.blue { background: linear-gradient(120deg, #e3eefb, #cfe1f7); }
-.pc-copy { padding: 24px 0 24px 28px; position: relative; z-index: 1; }
-.pc-copy h2 { font-size: 32px; line-height: 1.02; margin: 0 0 8px; letter-spacing: -0.02em; }
-.pc-copy p { margin: 0 0 16px; font-size: 16px; line-height: 1.35; color: #3b342b; }
-.blue .pc-copy p { color: #2c3646; }
-.pc-btn { border-color: var(--brand); color: var(--brand); background: transparent; padding: 8px 18px; min-height: 44px; }
-.pc-btn:hover { background: rgba(255,255,255,.6); }
-.pc-btn.dark { border-color: #13294b; color: #13294b; }
-.pc-art { position: relative; height: 100%; min-height: 180px; }
-.pile img { position: absolute; width: 46%; height: auto; mix-blend-mode: multiply; filter: saturate(1.05); }
-.pile .pc-p0 { left: 2%; bottom: 22%; width: 46%; transform: rotate(-6deg); }
-.pile .pc-p1 { left: 40%; bottom: 26%; width: 38%; }
-.pile .pc-p2 { left: 14%; bottom: 2%; width: 44%; }
-.pile .pc-p3 { right: -2%; bottom: 4%; width: 48%; }
-.pc-badge { position: absolute; top: 14px; right: 14px; width: 64px; height: 64px; border-radius: 50%; background: var(--deal); color: #fff; display: grid; place-items: center;
-  font-size: 32px; font-weight: 800; box-shadow: 0 6px 16px rgba(200,16,46,.3); }
-.yellow .pc-badge { background: var(--brand-bright); box-shadow: 0 6px 16px rgba(184,74,20,.3); }
-.ticket { position: absolute; right: -14px; top: 50%; width: 190px; height: 120px; transform: translateY(-50%) rotate(-10deg); border-radius: 16px;
-  background: linear-gradient(135deg, var(--brand-bright), var(--brand)); color: #fff; box-shadow: 0 14px 28px rgba(19,41,75,.22);
+.pcard { position: relative; overflow: hidden; border-radius: 20px; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); align-items: center; min-height: 212px; }
+.pcard.yellow { background: linear-gradient(120deg, #fff1bf 0%, #ffe07a 100%); }
+.pcard.blue { background: linear-gradient(115deg, #dceafa 0%, #dceafa 55%, #c9dcf3 55.2%, #c9dcf3 100%); }
+.pc-copy { padding: 22px 0 22px 28px; position: relative; z-index: 1; }
+.pc-copy h2 { font-size: 36px; line-height: .98; margin: 0 0 10px; letter-spacing: -0.02em; font-weight: 800; }
+.blue .pc-copy h2 { color: #13294b; font-size: 33px; }
+.pcard.blue { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.nw { white-space: nowrap; }
+.yellow .pc-copy h2 { color: #3a2412; }
+.pc-copy p { margin: 0 0 16px; font-size: 17px; line-height: 1.3; color: #3b342b; }
+.blue .pc-copy p { color: #13294b; }
+.pc-btn { border-color: var(--brand); color: var(--brand); background: rgba(255,255,255,.55); padding: 8px 18px; min-height: 44px; border-width: 2px; }
+.pc-btn:hover { background: #fff; }
+.pc-btn.dark { border-color: #13294b; color: #13294b; background: #fff; }
+.pc-art { position: relative; height: 100%; min-height: 190px; }
+/* Weekly Savings: Simba bag with groceries */
+.bag { position: absolute; left: 30%; bottom: 12%; width: 40%; height: 70%; border-radius: 4px 4px 6px 6px;
+  background: linear-gradient(90deg, #b98652 0%, #d4a56f 30%, #c99760 70%, #a9773f 100%); box-shadow: 0 10px 18px rgba(80,50,10,.25);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; color: #7a3d12; padding-top: 10%; }
+.bag-fold { position: absolute; top: 0; left: 0; right: 0; height: 14%;
+  background: linear-gradient(135deg, transparent 50%, #b07c46 50%) 0 0 / 14px 14px repeat-x, #c99a63; border-radius: 4px 4px 0 0; }
+.bag img { width: 36%; height: auto; filter: sepia(.4) saturate(1.3); }
+.bag b { font-family: Georgia, serif; font-size: 18px; letter-spacing: 2px; line-height: 1; margin-top: 4px; }
+.bag small { font-family: Georgia, serif; font-size: 6.5px; letter-spacing: 1.6px; font-weight: 700; }
+.pp { position: absolute; height: auto; mix-blend-mode: multiply; }
+.pp-gran { left: 8%; bottom: 14%; width: 34%; transform: rotate(-8deg); z-index: 1; }
+.pp-mango { left: 22%; bottom: -4%; width: 36%; z-index: 2; }
+.pp-apple { left: 56%; bottom: 2%; width: 28%; z-index: 2; }
+.pp-melon { right: -6%; bottom: 6%; width: 40%; z-index: 1; }
+.pc-badge { position: absolute; top: 10px; right: 26px; width: 70px; height: 70px; border-radius: 50%; background: #e4322b; color: #fff; display: grid; place-items: center;
+  font-size: 38px; font-weight: 800; box-shadow: 0 6px 16px rgba(200,16,46,.3); z-index: 3; }
+.spark { position: absolute; width: 34px; height: 34px; color: #e4322b; top: 4px; right: 0; transform: rotate(20deg); z-index: 3; }
+.blue .spark { color: var(--brand-bright); top: 10px; right: 6px; }
+/* Simba Rewards card */
+.ticket { position: absolute; right: -10px; top: 54%; width: 186px; height: 120px; transform: translateY(-50%) rotate(-12deg); border-radius: 16px;
+  background: linear-gradient(135deg, #f37a2e, var(--brand)); color: #fff; box-shadow: 0 16px 30px rgba(19,41,75,.25);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
-.ticket img { width: 40px; height: 40px; }
-.ticket b { font-size: 22px; letter-spacing: 2px; font-weight: 800; line-height: 1; }
-.ticket small { font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
-.ticket .t-ic { position: absolute; right: 14px; bottom: 12px; opacity: .9; }
+.ticket img { width: 38px; height: 38px; }
+.ticket b { font-size: 24px; letter-spacing: 2px; font-weight: 800; line-height: 1; }
+.ticket small { font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+.ticket .t-ic { position: absolute; right: 14px; bottom: 12px; }
 
 /* ---------- Department tiles (pastel tint per department) ---------- */
 .depts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 12px; }
@@ -681,14 +696,16 @@ fieldset.panel legend + * { clear: both; }
   .hero-side.on-mob { display: grid; grid-template-columns: 1fr; grid-template-rows: none; gap: 10px; margin: 28px 0; }
   .pcard { min-height: 170px; border-radius: 16px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .pc-copy { padding: 18px 0 18px 18px; }
-  .pc-copy h2 { font-size: 24px; }
+  .pc-copy h2 { font-size: 26px; }
   .pc-copy p { font-size: 14px; margin-bottom: 12px; }
   .pc-art { min-height: 150px; }
-  .ticket { width: 150px; height: 96px; right: -20px; }
+  .ticket { width: 150px; height: 96px; right: -14px; }
   .ticket b { font-size: 18px; }
-  .ticket img { width: 30px; height: 30px; }
-  .pc-badge { width: 48px; height: 48px; font-size: 24px; top: 10px; right: 10px; }
-  .pc-badge .i { width: 22px; height: 22px; }
+  .ticket img { width: 28px; height: 28px; }
+  .ticket .t-ic { width: 22px; height: 22px; }
+  .pc-badge { width: 50px; height: 50px; font-size: 26px; right: 18px; }
+  .bag b { font-size: 14px; }
+  .bag small { font-size: 5px; }
 
   /* Department tiles scroll sideways */
   .depts-sec { margin: 20px 0 8px; }

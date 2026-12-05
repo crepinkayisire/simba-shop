@@ -237,21 +237,24 @@
     { img: "breakfast", h: "Breakfast, sorted.", p: "Corn flakes, muesli, granola, tea and coffee from the pantry aisle.", cta: ["Shop Pantry", "#/c/food"], pos: "70% 50%" },
     { img: "household", h: "A cleaner home.", p: "Cleaners, detergents, tissues and laundry care.", cta: ["Shop Household", "#/c/cleaning"], pos: "70% 50%" },
   ];
-  // Two promo cards beside the hero. Only real offers: deals appear once deals.js has entries.
+  // Two banners beside the hero, laid out as in the design: Weekly Savings and Simba Rewards.
+  const SPARK = `<svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 22 14 18M16 12 18 4M24 16 31 9" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>`;
+  const QR = '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>';
   function promoCards(cls) {
-    const pics = [84987, 72962, 72956, 72998].map(id => byId[id]).filter(p => p && p.img)
-      .map((p, i) => `<img class="pc-p${i}" src="images/products/${p.img}-400.webp" alt="" width="400" height="400" loading="lazy" decoding="async">`).join("");
-    const top = DEALS.length
-      ? { h: "Weekly Savings", p: `Lower prices on ${plural(DEALS.length, "product")} this week.`, cta: ["Explore Offers", "#/deals"] }
-      : { h: "Free delivery", p: `On orders over ${rwf(FREE_DELIVERY_MIN)} across Kigali. Otherwise ${rwf(DELIVERY_FEE)}.`, cta: ["Start shopping", "#/c/food"] };
+    const pic = (id, c) => { const p = byId[id]; return p && p.img ? `<img class="${c}" src="images/products/${p.img}-400.webp" alt="" width="400" height="400" loading="lazy" decoding="async">` : ""; };
     return `<div class="hero-side ${cls}">
         <article class="pcard yellow">
-          <div class="pc-copy"><h2>${top.h}</h2><p>${top.p}</p><a class="btn pc-btn" href="${top.cta[1]}">${top.cta[0]}${svg(ICON.arrow, 18)}</a></div>
-          <div class="pc-art pile" aria-hidden="true">${pics}${DEALS.length ? `<span class="pc-badge">%</span>` : `<span class="pc-badge">${svg(ICON.truck, 30)}</span>`}</div>
+          <div class="pc-copy"><h2>Weekly<br>Savings</h2><p>More value for<br>your basket.</p><a class="btn pc-btn" href="#/deals">Explore Offers${svg(ICON.arrow, 18)}</a></div>
+          <div class="pc-art basket" aria-hidden="true">
+            ${pic(84987, "pp pp-gran")}
+            <span class="bag"><span class="bag-fold"></span><img src="lion.png" alt="" width="40" height="40"><b>SIMBA</b><small>SUPERMARKET</small></span>
+            ${pic(72956, "pp pp-mango")}${pic(72962, "pp pp-apple")}${pic(72998, "pp pp-melon")}
+            <span class="pc-badge">%</span>${SPARK}
+          </div>
         </article>
         <article class="pcard blue">
-          <div class="pc-copy"><h2>Free in-store pickup</h2><p>Order online, collect at your nearest Simba in about 1 hour.</p><button type="button" class="btn pc-btn dark" data-open-delivery>Choose a store${svg(ICON.arrow, 18)}</button></div>
-          <div class="pc-art" aria-hidden="true"><span class="ticket"><img src="lion-white.png" alt="" width="44" height="44"><b>SIMBA</b><small>Pickup</small>${svg(ICON.store, 28, "i t-ic")}</span></div>
+          <div class="pc-copy"><h2>Join<br><span class="nw">Simba Rewards</span></h2><p>Shop, earn points<br>and get exclusive deals.</p><a class="btn pc-btn dark" href="#/account">Join Now${svg(ICON.arrow, 18)}</a></div>
+          <div class="pc-art" aria-hidden="true"><span class="ticket"><img src="lion-white.png" alt="" width="44" height="44"><b>SIMBA</b><small>Rewards</small>${svg(QR, 30, "i t-ic")}</span>${SPARK}</div>
         </article>
       </div>`;
   }
@@ -724,10 +727,18 @@
       <a class="btn primary" href="#/">Continue shopping</a></div>`;
   }
 
+  function offers() {
+    const fresh = PRODUCTS.filter(p => p.cat === "fresh").sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0)).slice(0, 12);
+    app.innerHTML = `${crumbsHtml([["Offers"]])}
+      <div class="panel empty"><div class="empty-ic">${svg(ICON.tag, 56)}</div><h1>Weekly Savings</h1><p>This week's offers will appear here as soon as they're published.</p><a class="btn primary" href="#/">Keep shopping</a></div>
+      ${shelf("Fresh Produce", fresh, "#/c/fresh", "", ICON.leaf)}`;
+  }
+
   function account() {
     const favs = state.favs.map(id => byId[id]).filter(Boolean);
     app.innerHTML = `
       <h1 class="page-h">My Items &amp; Account</h1>
+      <div class="panel" style="margin:16px 0"><h2>Simba Rewards</h2><p>Create a Simba account to join Simba Rewards. <i>(Accounts and rewards need a backend – see README.)</i></p></div>
       ${favs.length ? shelf("My Items", favs) : `<div class="panel" style="margin-bottom:16px"><h2>My Items</h2><p>Tap the heart on any product to save it here.</p></div>`}
       <div class="panel" style="margin:16px 0"><h2>Recent orders</h2>
         ${state.orders.length ? state.orders.map(o => `<div class="line order-line"><div><b>${o.id}</b><div class="ship">${new Date(o.date).toLocaleString()} · ${plural(o.items.length, "item")} · ${FULFIL[o.mode].label}</div></div>
@@ -797,7 +808,8 @@
       listing(`Results for “${esc(q)}”`, res, [["Search"]]);
       $("#searchInput").value = q;
     }
-    else if (parts[0] === "deals" && DEALS.length) { listing.sub = ""; listing("Weekly Deals", DEALS.map(d => byId[d.id]), [["Weekly Deals"]]); }
+    else if (parts[0] === "deals" && DEALS.length) { listing.sub = ""; listing("Weekly Savings", DEALS.map(d => byId[d.id]), [["Offers"]]); }
+    else if (parts[0] === "deals") offers();
     else if (parts[0] === "p") product(parts[1]);
     else if (parts[0] === "cart") cart();
     else if (parts[0] === "checkout") checkout();
