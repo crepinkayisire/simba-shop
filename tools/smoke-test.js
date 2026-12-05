@@ -52,15 +52,18 @@ async function missingAlt(page) {
   {
     const { page, problems, ctx } = await open(browser, { width: 1440, height: 900 });
     await page.goto(BASE + "#/");
-    await page.waitForSelector(".hero .tile.main img");
-    check(await page.locator(".hero > .tile").count() === 5, "desktop: five promo tiles");
+    await page.waitForSelector(".hero .slide.on img");
+    check(await page.locator(".hero .slide").count() === 3 && await page.locator(".hero .slide:visible").count() === 1, "desktop: hero carousel with 3 slides, one shown");
     check(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('700 16px "Figtree"') && [...document.fonts].some(f => f.family.replace(/"/g, "") === "Figtree" && f.status === "loaded"); }), "font: Figtree loaded from /simba-shop/fonts/");
-    check((await page.textContent(".tile.main h1")).includes("Groceries delivered in as little as 2 hours"), "desktop: main headline");
-    check(await page.locator(".tile.main a.btn").count() === 1 && (await page.textContent(".tile.main a.btn")).trim() === "Shop groceries", "desktop: one Shop groceries button");
-    const tiles = await page.$$eval(".hero > .tile:not(.main) h2 a", as => as.map(a => a.textContent + "→" + a.getAttribute("href")));
-    check(tiles.join("|") === "Fresh Produce→#/c/fresh|Pantry & Breakfast→#/c/food|Household→#/c/cleaning|Beauty→#/c/cosmetics", "desktop: secondary tiles " + tiles.join(", "));
-    check(!/products|MoMo|Airtel/.test(await page.textContent(".hero")), "desktop: no product count or payment list in hero");
-    check((await page.textContent("#deliveryBtn")).includes("free over RWF 30,000"), "desktop: free-delivery threshold by the delivery selector");
+    check((await page.textContent(".slide.on a.btn")).trim() === "Shop Fresh Produce" && await page.getAttribute(".slide.on a.btn", "href") === "#/c/fresh", "desktop: Shop Fresh Produce button");
+    check((await page.textContent(".slide.on .feats")).includes("Free delivery") && (await page.textContent(".slide.on .feats")).includes("RWF 30,000"), "desktop: hero features use real delivery terms");
+    await page.click('.hero [data-slide="1"]');
+    check((await page.textContent(".slide.on a.btn")).trim() === "Shop Pantry" && await page.getAttribute('.dot[data-dot="1"]', "aria-current") === "true", "desktop: next arrow shows slide 2");
+    check(!/%|Save |rating|in stock/i.test(await page.textContent("#app")), "desktop: no invented discounts, ratings or stock claims");
+    check(await page.locator(".depts .dept").count() === 10, "desktop: 10 department tiles");
+    check((await page.getAttribute("#deliveryBtn", "aria-label")).includes("Free delivery over RWF 30,000"), "desktop: free-delivery threshold on the delivery selector");
+    check(await page.locator(".band .mini").count() === 4 && (await page.textContent(".band h2")).includes("Breakfast"), "desktop: no deals yet, so the band shows real breakfast products");
+    check(!(await page.locator('#subbarPill[href="#/deals"]').count()), "desktop: no Weekly Deals pill without real deals");
     const widths = await page.$$eval(".header-inner > *", els => els.map(e => [e.id || e.className, Math.round(e.getBoundingClientRect().width)]));
     const widest = widths.reduce((a, b) => b[1] > a[1] ? b : a);
     check(widest[0] === "searchForm", `desktop: search is the widest header element (${widest[1]}px)`);
@@ -80,21 +83,25 @@ async function missingAlt(page) {
     check(parts.some(s => s.startsWith("price=RWF 5,100")) && parts.some(s => s === "pname=Bigtree Corn Flakes") && parts.some(s => s === "size=500 g"), "card: Bigtree Corn Flakes shows RWF 5,100 / name / 500 g separately");
     const order = parts.map(s => s.split("=")[0].split(" ")[0]);
     check(order.join(",") === "thumb,fav,price,pname,size,add", "card: visual order image, price, name, size, add (" + order.join(",") + ")");
+    check(await c.locator(".add .add-btn").count() === 1 && await c.locator(".add .qty").count() === 1, "card: Add button and quantity selector");
 
     // Weighed item shows per-kg pricing
     await page.goto(BASE + "#/p/72954");
     await page.waitForSelector(".pdp");
-    check((await page.textContent(".pdp .price")).replace(/\s+/g, " ").includes("RWF 2,300/kg"), "pdp: carrots show RWF 2,300/kg");
-    check((await page.textContent(".pdp .size")).includes("per kg"), "pdp: weighed item says price per kg");
+    check((await page.textContent(".pdp .price")).replace(/\s+/g, " ").includes("RWF 2,300per kg"), "pdp: carrots show RWF 2,300 per kg");
+    check((await page.textContent(".pdp .note")).includes("Sold by weight"), "pdp: weighed item says sold by weight");
+    check(await page.locator(".pdp [data-buy]").count() === 1 && await page.locator('.pdp [role="tab"]').count() === 2, "pdp: Buy Now and info tabs");
+    await page.click('.pdp [role="tab"] >> nth=1');
+    check(await page.isVisible("#pane-f") && !(await page.isVisible("#pane-d")), "pdp: Delivery & pickup tab switches panels");
     check(!(await page.textContent("body")).includes("Cabbege"), "no 'Cabbege' spelling");
 
     // Add to cart, adjust on card, header + cart totals stay in sync
     await page.goto(BASE + "#/c/food?sub=breakfast-cereals");
     await page.waitForSelector(".grid .card");
-    const add = page.locator('.card [data-inc="81631"]').first();
-    await add.click();
     await page.locator('.card [data-ctl="81631"] [data-inc]').click();
-    check((await page.textContent('.card [data-ctl="81631"] .q')).startsWith("2"), "card: quantity 2 after add + increase");
+    check((await page.textContent('.card [data-ctl="81631"] .q')).startsWith("2") && (await page.textContent("#cartCount")) === "0", "card: selector picks 2 before adding");
+    await page.locator('.card [data-add="81631"]').click();
+    check((await page.textContent('.card [data-ctl="81631"] .q')).startsWith("2") && await page.locator('.card [data-ctl="81631"] .added').count() === 1, "card: Add puts 2 in cart and shows In cart");
     check((await page.textContent("#cartTotalHeader")) === "RWF 10,200" && (await page.textContent("#cartCount")) === "2", "header: count 2, total RWF 10,200");
     await page.locator('.card [data-ctl="81631"] [data-dec]').click();
     check((await page.textContent("#cartTotalHeader")) === "RWF 5,100", "header: total RWF 5,100 after decrease");
@@ -109,12 +116,18 @@ async function missingAlt(page) {
     check(await page.locator('#app .card a[href="#/p/81631"]').count() > 0, "favourite: listed under My Items");
     // Cart
     await page.goto(BASE + "#/cart");
-    await page.waitForSelector(".summary");
+    await page.waitForSelector(".summary .row.total");
     check((await page.textContent(".summary .row.total")).includes("RWF 11,700"), "cart: total RWF 10,200 + RWF 1,500 delivery = RWF 11,700");
-    check(await page.locator(".summary .pay-methods li").count() === 4, "cart: payment methods visible");
+    check(await page.locator('.summary [name="pay"]').count() === 4 && await page.locator(".steps li").count() === 3, "cart: payment methods and 3-step progress");
     await page.locator('.line [data-ctl="81631"] [data-inc]').click();
     check((await page.textContent(".summary .row.total")).includes("RWF 16,800") && (await page.textContent("#cartTotalHeader")) === "RWF 15,300", "cart: + updates line, total and header");
     await shot(page, "d-cart");
+    await page.click('[data-save="81631"]');
+    check(await page.locator(".saved [data-move=\"81631\"]").count() === 1 && (await page.textContent("#cartCount")) === "0", "cart: Save for Later moves the item out of the cart");
+    await page.click('[data-move="81631"]');
+    check((await page.textContent("#cartCount")) === "3" && !(await page.locator(".saved").count()), "cart: Move to Cart brings it back");
+    await page.click('a[href="#/checkout"]'); await page.waitForSelector("#coForm");
+    check(await page.getAttribute(".steps li:nth-child(2)", "aria-current") === "step", "checkout: step 2 of 3");
 
     // Keyboard navigation: skip link and visible focus
     await page.goto(BASE + "#/"); await page.reload(); await page.waitForSelector(".hero");
@@ -140,14 +153,21 @@ async function missingAlt(page) {
     check(/Results for/.test(await page.textContent("h1")), "search: results page for 'corn flakes'");
     // Filters sidebar: short category list, price filter with chips, clear all
     await page.goto(BASE + "#/c/food"); await page.waitForSelector(".grid .card");
+    check(await page.locator(".dept-hero h1").count() === 1 && await page.locator(".subchips a").count() === 46, "department: banner and 'Shop by category' chips");
     check(await page.locator("#filters .f-list:not(.f-depts) li").count() === 9, "sidebar: Pantry shows All + 8 categories before 'Show all'");
     await page.click("#moreSubs");
     check(await page.locator("#filters .f-list:not(.f-depts) li").count() === 46 && await page.evaluate(() => document.activeElement.id === "moreSubs"), "sidebar: 'Show all 45' expands and keeps focus");
-    await page.check('#filters [name="maxp"][value="1000"]');
+    await page.fill("#nMax", "1000"); await page.press("#nMax", "Enter"); await page.locator("#nMax").blur();
+    await page.waitForSelector(".chips.top .chip");
     const under = await page.$$eval(".grid .card .price", ps => ps.length > 0 && ps.every(p => +p.textContent.replace(/[^0-9]/g, "") <= 1000));
-    check(under && await page.locator("#filters .chip").count() === 1, "sidebar: price filter applies and shows a removable chip");
+    check(under && await page.locator(".chips.top .chip").count() === 1, "sidebar: price range applies and shows a removable chip");
     await page.click('#filters [data-clear="all"]');
-    check(await page.locator("#filters .chip").count() === 0 && /\(872 results\)/.test(await page.textContent("h1")), "sidebar: Clear all restores 872 results");
+    check(await page.locator(".chips.top .chip").count() === 0 && (await page.textContent("#nResults")).includes("872"), "sidebar: Clear all restores 872 products");
+    await page.goto(BASE + "#/c/fresh"); await page.waitForSelector(".grid .card");
+    await page.check('#filters [name="unit"][value="kg"]');
+    check(await page.$$eval(".grid .card .price", ps => ps.every(p => p.textContent.includes("/kg"))), "sidebar: Per kg unit filter");
+    await page.click('[data-view="list"]');
+    check(await page.locator(".grid.as-list").count() === 1, "listing: list view toggle");
     await page.goto(BASE + "#/search?q=lemon"); await page.waitForSelector(".grid .card");
     const deptBtns = await page.locator("#filters [data-fcat]").count();
     if (deptBtns > 2) { await page.locator("#filters [data-fcat]").nth(1).click(); check(await page.getAttribute("#filters [data-fcat] >> nth=1", "aria-pressed") === "true", "sidebar: search results filter by department"); }
@@ -163,13 +183,13 @@ async function missingAlt(page) {
   {
     const { page, problems, ctx } = await open(browser, { width: 390, height: 844 });
     await page.goto(BASE + "#/");
-    await page.waitForSelector(".hero .tile.main img");
+    await page.waitForSelector(".hero .slide.on img");
     check(await page.getAttribute("#searchInput", "placeholder") === "Search Simba", "mobile: placeholder 'Search Simba'");
     const sw = await page.$eval("#searchForm", e => e.getBoundingClientRect().width);
     check(sw >= 360, `mobile: full-width search (${Math.round(sw)}px)`);
     check(await page.locator(".logo-mark").isVisible() && await page.locator("#cartLink").isVisible() && await page.locator("#deliveryBtn").isVisible(), "mobile: logo, cart and delivery selector visible");
     check(!(await page.locator(".subbar").isVisible()), "mobile: second header row hidden (menu button instead)");
-    check(await page.locator(".hero > .tile:not(.main):visible").count() === 0, "mobile: only the main promotion before products");
+    check(await page.locator(".hero .slide:visible").count() === 1, "mobile: one promotion before products");
     const firstCardTop = await page.$eval(".first-shelf .card", e => e.getBoundingClientRect().top + window.scrollY);
     const addBottom = await page.$eval(".first-shelf .card .add", e => e.getBoundingClientRect().bottom + window.scrollY);
     check(addBottom < 844 + 450, `mobile: first product + Add ends at ${Math.round(addBottom)}px (photo starts ${Math.round(firstCardTop)}px)`);
@@ -177,8 +197,8 @@ async function missingAlt(page) {
     check(cols === 2, "mobile: two-column product shelf");
     const deptScroll = await page.$eval(".depts", e => e.scrollWidth > e.clientWidth);
     check(deptScroll, "mobile: department row scrolls horizontally");
-    const promoTop = await page.$eval(".promo-more", e => e.getBoundingClientRect().top);
-    check(promoTop > firstCardTop, "mobile: secondary campaign tiles come after products");
+    const promoTop = await page.$eval(".band", e => e.getBoundingClientRect().top + window.scrollY);
+    check(promoTop > firstCardTop, "mobile: secondary band comes after products");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     check(overflow <= 0, "mobile: no horizontal page overflow");
     const small = await page.$$eval("#app button, #app .add-btn, .header button, .header a", els => els.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.height < 40 && r.width < 40); }).map(e => e.outerHTML.slice(0, 60)));
@@ -188,7 +208,7 @@ async function missingAlt(page) {
     await page.evaluate(() => window.scrollTo(0, 320)); await shot(page, "m-home-swipe");
     await shot(page, "m-home-full", true);
     await page.locator(".first-shelf .add-btn").first().click();
-    check(await page.locator(".first-shelf .stepper").count() === 1, "mobile: + Add turns into a stepper");
+    check(await page.locator(".first-shelf .added").count() === 1, "mobile: Add turns into In cart");
     await page.click("#menuBtn");
     check(await page.locator("#deptDrawer.on").count() === 1, "mobile: menu opens departments");
     await page.keyboard.press("Escape");
@@ -198,15 +218,15 @@ async function missingAlt(page) {
     check(!(await page.locator("#filters").isVisible()), "mobile: filters hidden until requested");
     await page.click("#filtersBtn");
     check(await page.evaluate(() => document.activeElement.classList.contains("f-close")), "mobile: Filters panel opens with focus inside");
-    await page.check('#filters [name="maxp"][value="5000"]');
-    check(await page.locator("#filters.on").count() === 1, "mobile: panel stays open after choosing a price");
+    await page.check('#filters [name="unit"] >> nth=0');
+    check(await page.locator("#filters.on").count() === 1, "mobile: panel stays open after choosing a filter");
     const label = await page.textContent("#filters .f-foot .btn");
     await page.click("#filters .f-foot .btn");
     check(await page.locator("#filters.on").count() === 0 && await page.evaluate(() => document.activeElement.id === "filtersBtn"), `mobile: '${label.trim()}' closes panel and returns focus`);
     check(await page.evaluate(() => !document.querySelector(".header").inert), "mobile: page interactive again after closing filters");
     await shot(page, "m-list");
     await page.goto(BASE + "#/p/81631"); await page.waitForSelector(".pdp"); await shot(page, "m-pdp");
-    await page.goto(BASE + "#/cart"); await page.waitForSelector(".summary"); await shot(page, "m-cart", true);
+    await page.goto(BASE + "#/cart"); await page.waitForSelector(".cart-page"); await shot(page, "m-cart", true);
     check(!problems.length, "mobile: no JS errors or failed requests " + problems.join(" | "));
     await ctx.close();
   }

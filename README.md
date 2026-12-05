@@ -44,3 +44,7 @@ Open `index.html` in a browser, or serve the parent folder so the URL matches Gi
 3. **Payments:** MTN MoMo API, Airtel Money API, and a card gateway (for example Flutterwave or DPO). See the `TODO` in `checkout()` in `app.js`.
 4. **SMS notifications** for order updates, and an admin dashboard for staff to pick and dispatch orders.
 5. **Real store branches:** the store list is still a placeholder. You'll also need Simba's permission to use the brand.
+
+## Weekly deals
+
+`deals.js` holds real promotions as `{ id, was }` entries (product id from `products.js`, previous price higher than the current catalog price). It ships empty, so the site shows no discounts. Add entries and the "Weekly Deals" pill, the home deals band (with crossed-out prices) and `#/deals` switch on automatically.

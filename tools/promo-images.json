@@ -83,5 +83,22 @@
   "license": "CC BY 2.0",
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
   "changes": "Cropped and resized"
+ },
+ "kitchen": {
+  "label": "Kitchen (department tile)",
+  "alt": "Stainless steel saucepan with a glass lid",
+  "widths": [
+   400,
+   800
+  ],
+  "w": 800,
+  "h": 800,
+  "title": "Hahn 16cm Saucepan",
+  "creator": "Cooks & Kitchens",
+  "creator_url": "https://www.flickr.com/photos/53502649@N05",
+  "source_url": "https://www.flickr.com/photos/53502649@N05/5022869499",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "changes": "Cropped, padded to a square and resized"
  }
 }
