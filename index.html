@@ -6,67 +6,78 @@
   <title>Simba Supermarket – Shop Online | Groceries Delivered in Kigali</title>
   <meta name="description" content="Shop Simba Supermarket online. Groceries delivered across Kigali in as little as 2 hours, or pick up in store." />
   <meta name="theme-color" content="#b84a14" />
-  <link rel="icon" href="lion.png?v=202612050704" />
+  <link rel="icon" href="lion.png?v=202612050751" />
   <link rel="preload" as="image" href="images/promo/main-640.webp" imagesrcset="images/promo/main-640.webp 640w, images/promo/main-1024.webp 1024w" imagesizes="(max-width: 700px) 45vw, 40vw" />
   <link rel="preload" as="font" type="font/woff2" href="fonts/figtree-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=202612050704" />
+  <link rel="stylesheet" href="styles.css?v=202612050751" />
 </head>
 <body>
   <a class="skip" href="#app">Skip to main content</a>
 
   <header class="header">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <p class="tagline">Your everyday supermarket</p>
+        <button class="deliv" id="deliveryBtn" aria-haspopup="dialog" aria-controls="deliveryModal">
+          <span class="ic"></span>
+          <span class="deliv-text"><small id="deliveryKicker">Delivering to</small><b id="deliveryLabel">KG 123 St, Nyarutarama</b></span>
+          <span class="chev"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <span class="tb-sep hide-sm" aria-hidden="true"></span>
+        <button type="button" class="tb-link hide-sm" data-open-delivery>Store Locator</button>
+        <span class="tb-sep hide-sm" aria-hidden="true"></span>
+        <a class="tb-link hide-sm" href="#/help">Help</a>
+      </div>
+    </div>
     <div class="header-inner">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open departments menu" aria-controls="deptDrawer" aria-expanded="false">
         <svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
 
       <a href="#/" class="logo" aria-label="Simba Supermarket, home">
-        <img class="logo-mark" src="lion.png?v=202612050704" alt="" width="52" height="52" />
+        <img class="logo-mark" src="lion.png?v=202612050751" alt="" width="56" height="56" />
         <span class="logo-text" aria-hidden="true">Simba<small>Supermarket</small></span>
       </a>
-      <span class="vr hide-sm" aria-hidden="true"></span>
 
-      <button class="deliv" id="deliveryBtn" aria-haspopup="dialog" aria-controls="deliveryModal">
-        <span class="ic"></span>
-        <span class="deliv-text"><small id="deliveryKicker">Delivering to</small><b id="deliveryLabel">KG 123 St, Nyarutarama</b></span>
-        <span class="chev"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+      <button class="dept-btn" id="deptBtn" aria-controls="deptDrawer" aria-expanded="false">
+        <svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.6"/></svg>
+        Departments <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
       </button>
 
       <form class="search" id="searchForm" role="search" aria-label="Products">
-        <svg class="i s-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <label class="sr-only" for="searchInput">Search products</label>
-        <input id="searchInput" type="search" placeholder="Search everything at Simba online and in store" autocomplete="off" enterkeyhint="search" />
         <button type="submit" aria-label="Search">
-          <svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
+        <label class="sr-only" for="searchInput">Search products</label>
+        <input id="searchInput" type="search" placeholder="Search for products, brands and more" autocomplete="off" enterkeyhint="search" />
       </form>
 
       <a href="#/account" class="header-link hide-sm">
-        <span class="hl-ic"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
-        <span class="hl-text"><small>Saved</small><b>My Items</b></span>
+        <svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <b class="hl-text">My Items</b>
       </a>
       <a href="#/account" class="header-link hide-sm">
-        <span class="hl-ic"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
-        <span class="hl-text"><small>Sign In</small><b>Account</b></span>
-        <svg class="i hl-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        <svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <b class="hl-text">Account</b>
       </a>
-      <a href="#/cart" class="header-link cart-link" id="cartLink" aria-label="Cart, 0 items, RWF 0">
+      <a href="#/cart" class="cart-link" id="cartLink" aria-label="Cart, 0 items, RWF 0">
         <span class="cart-icon">
           <svg class="i" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6.2"/></svg>
           <em id="cartCount" aria-hidden="true">0</em>
         </span>
-        <span class="hl-text cart-text"><small>Cart</small><b id="cartTotalHeader" aria-hidden="true">RWF 0</b></span>
+        <b id="cartTotalHeader" aria-hidden="true">RWF 0</b>
       </a>
     </div>
 
     <div class="subbar">
       <div class="subbar-inner">
-        <button class="dept-btn" id="deptBtn" aria-controls="deptDrawer" aria-expanded="false">
-          <svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          Departments
-        </button>
         <nav class="subnav" id="subnav" aria-label="Popular departments"></nav>
         <span id="subbarPill"></span>
+        <span class="sb-sep" aria-hidden="true"></span>
+        <button type="button" class="sb-link" data-open-delivery>
+          <svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg>
+          Free in-store pickup
+        </button>
       </div>
     </div>
   </header>
@@ -107,9 +118,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="deals.js?v=202612050704"></script>
-  <script src="products.js?v=202612050704"></script>
-  <script src="images.js?v=202612050704"></script>
-  <script src="app.js?v=202612050704"></script>
+  <script src="deals.js?v=202612050751"></script>
+  <script src="products.js?v=202612050751"></script>
+  <script src="images.js?v=202612050751"></script>
+  <script src="app.js?v=202612050751"></script>
 </body>
 </html>

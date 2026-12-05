@@ -233,10 +233,28 @@
     return `<img src="images/promo/${key}-${m.widths[0]}.webp" srcset="${set}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   };
   const SLIDES = [
-    { img: "main", kicker: "Fresher every day at Simba", h: "Fresh groceries, delivered to your door", p: "Vegetables and fruit by the kilo or piece, plus everything for the pantry.", cta: ["Shop Fresh Produce", "#/c/fresh"] },
-    { img: "breakfast", kicker: "Pantry & breakfast", h: "Stock up the pantry for the week", p: "Cereals, muesli, tea, coffee, rice, flour and cooking oil.", cta: ["Shop Pantry", "#/c/food"] },
-    { img: "household", kicker: "Household essentials", h: "Everything for a clean home", p: "Cleaners, detergents, tissues and laundry care.", cta: ["Shop Household", "#/c/cleaning"] },
+    { img: "main", h: "Freshness every day.", p: "Fruit and vegetables by the kilo or piece, delivered across Kigali.", cta: ["Shop Fresh Produce", "#/c/fresh"], pos: "62% 50%" },
+    { img: "breakfast", h: "Breakfast, sorted.", p: "Corn flakes, muesli, granola, tea and coffee from the pantry aisle.", cta: ["Shop Pantry", "#/c/food"], pos: "70% 50%" },
+    { img: "household", h: "A cleaner home.", p: "Cleaners, detergents, tissues and laundry care.", cta: ["Shop Household", "#/c/cleaning"], pos: "70% 50%" },
   ];
+  // Two promo cards beside the hero. Only real offers: deals appear once deals.js has entries.
+  function promoCards(cls) {
+    const pics = [84987, 72962, 72956, 72998].map(id => byId[id]).filter(p => p && p.img)
+      .map((p, i) => `<img class="pc-p${i}" src="images/products/${p.img}-400.webp" alt="" width="400" height="400" loading="lazy" decoding="async">`).join("");
+    const top = DEALS.length
+      ? { h: "Weekly Savings", p: `Lower prices on ${plural(DEALS.length, "product")} this week.`, cta: ["Explore Offers", "#/deals"] }
+      : { h: "Free delivery", p: `On orders over ${rwf(FREE_DELIVERY_MIN)} across Kigali. Otherwise ${rwf(DELIVERY_FEE)}.`, cta: ["Start shopping", "#/c/food"] };
+    return `<div class="hero-side ${cls}">
+        <article class="pcard yellow">
+          <div class="pc-copy"><h2>${top.h}</h2><p>${top.p}</p><a class="btn pc-btn" href="${top.cta[1]}">${top.cta[0]}${svg(ICON.arrow, 18)}</a></div>
+          <div class="pc-art pile" aria-hidden="true">${pics}${DEALS.length ? `<span class="pc-badge">%</span>` : `<span class="pc-badge">${svg(ICON.truck, 30)}</span>`}</div>
+        </article>
+        <article class="pcard blue">
+          <div class="pc-copy"><h2>Free in-store pickup</h2><p>Order online, collect at your nearest Simba in about 1 hour.</p><button type="button" class="btn pc-btn dark" data-open-delivery>Choose a store${svg(ICON.arrow, 18)}</button></div>
+          <div class="pc-art" aria-hidden="true"><span class="ticket"><img src="lion-white.png" alt="" width="44" height="44"><b>SIMBA</b><small>Pickup</small>${svg(ICON.store, 28, "i t-ic")}</span></div>
+        </article>
+      </div>`;
+  }
   // Department tiles: a photo where Simba has one, otherwise the department's line icon.
   const DEPT_IMG = { fresh: "fresh", food: "breakfast", cleaning: "household", cosmetics: "beauty", kitchen: "kitchen" };
   const deptArt = (c, sizes = "120px") => DEPT_IMG[c.id] ? promoImg(DEPT_IMG[c.id], sizes).replace(/alt="[^"]*"/, 'alt=""') : `<span class="d-ic">${catIcon(c.id, 40)}</span>`;
@@ -247,16 +265,11 @@
     const fresh = sel(p => p.cat === "fresh");
     const breakfast = sel(p => p.sub === "breakfast-cereals", 4);
     const slide = (s, i) => `<div class="slide ${i ? "" : "on"}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}" ${i ? "hidden" : ""}>
+        ${promoImg(s.img, "(max-width: 700px) 100vw, 64vw", !i).replace("<img ", `<img style="object-position:${s.pos}" `)}
         <div class="slide-copy">
-          <p class="kicker">${esc(s.kicker)}</p>
           <h2>${esc(s.h)}</h2>
           <p class="lede">${esc(s.p)}</p>
-          ${feats()}
           <a href="${s.cta[1]}" class="btn primary lg">${s.cta[0]}${svg(ICON.arrow, 18)}</a>
-        </div>
-        <div class="slide-art">
-          ${promoImg(s.img, "(max-width: 700px) 45vw, 44vw", !i)}
-          <span class="seal" aria-hidden="true"><small>Free delivery</small><b>over RWF 30,000</b></span>
         </div>
       </div>`;
     const band = DEALS.length
@@ -264,19 +277,19 @@
       : { kicker: "From the pantry aisle", h: "Breakfast favourites", p: "Corn flakes, muesli and granola for the week ahead.", cta: ["Shop breakfast", "#/c/food?sub=breakfast-cereals"], items: breakfast };
     app.innerHTML = `
       <h1 class="sr-only">Simba Supermarket online</h1>
-      <section class="hero" aria-roledescription="carousel" aria-label="Featured">
-        ${SLIDES.map(slide).join("")}
-        <div class="hero-nav">
-          <button type="button" class="hero-arrow" data-slide="-1" aria-label="Previous slide">${svg('<path d="m15 6-6 6 6 6"/>', 20)}</button>
-          ${SLIDES.map((s, i) => `<button type="button" class="dot" data-dot="${i}" aria-label="Show slide ${i + 1}: ${esc(s.kicker)}" aria-current="${!i}"></button>`).join("")}
-          <button type="button" class="hero-arrow" data-slide="1" aria-label="Next slide">${svg(ICON.chev, 20)}</button>
-        </div>
-      </section>
+      <div class="hero-wrap">
+        <section class="hero" aria-roledescription="carousel" aria-label="Featured">
+          ${SLIDES.map(slide).join("")}
+          <div class="hero-nav">${SLIDES.map((s, i) => `<button type="button" class="dot" data-dot="${i}" aria-label="Show slide ${i + 1}: ${esc(s.h)}" aria-current="${!i}"></button>`).join("")}</div>
+        </section>
+        ${promoCards("on-desk")}
+      </div>
       <section class="section depts-sec" aria-labelledby="deptHead">
-        <div class="section-head"><h2 id="deptHead">Shop by department</h2><button type="button" class="view-all" data-open-depts>All departments${svg(ICON.arrow, 16)}</button></div>
-        <ul class="depts">${TILE_CATS.map(c => `<li><a class="dept" href="#/c/${c.id}"><span class="d-art" aria-hidden="true">${deptArt(c)}</span><span class="d-name">${esc(c.short)}</span></a></li>`).join("")}</ul>
+        <div class="section-head"><h2 id="deptHead">Shop by Department</h2><button type="button" class="view-all" data-open-depts>View all departments${svg(ICON.arrow, 16)}</button></div>
+        <ul class="depts">${TILE_CATS.map(c => `<li><a class="dept t-${c.id}" href="#/c/${c.id}"><span class="d-art" aria-hidden="true">${deptArt(c)}</span><span class="d-name">${esc(c.short)}</span></a></li>`).join("")}</ul>
       </section>
       ${shelf("Fresh Produce", fresh, "#/c/fresh", "first-shelf", ICON.leaf)}
+      ${promoCards("on-mob")}
       <section class="section band" aria-labelledby="bandHead">
         <div class="band-intro">
           <p class="kicker">${band.kicker}</p>
@@ -301,7 +314,6 @@
       slides.forEach((s, k) => { s.classList.toggle("on", k === cur); s.hidden = k !== cur; });
       dots.forEach((d, k) => d.setAttribute("aria-current", String(k === cur)));
     };
-    app.querySelectorAll("[data-slide]").forEach(b => b.onclick = () => go(cur + +b.dataset.slide));
     dots.forEach(d => d.onclick = () => go(+d.dataset.dot));
   }
 
@@ -733,6 +745,21 @@
         <a href="${esc(r.source_url)}" rel="noopener">source</a>, licensed <a href="${esc(r.license_url)}" rel="noopener">${esc(r.license)}</a>${r.changes ? `. ${esc(r.changes)}` : ""}.</li>`).join("")}</ul></div>`;
   }
 
+  function help() {
+    app.innerHTML = `<h1 class="page-h">Help</h1>
+      <div class="help">
+        <section class="panel"><h2>Delivery &amp; pickup</h2>
+          <ul class="terms">${Object.values(FULFIL).map(f => `<li>${svg(ICON[f.icon], 20)}<span><b>${f.label}</b>${f.note}</span></li>`).join("")}</ul>
+          <p class="ship">Delivery costs ${rwf(DELIVERY_FEE)}, or nothing on orders over ${rwf(FREE_DELIVERY_MIN)}. Pickup is always free.</p>
+          <button type="button" class="btn" data-open-delivery>Change delivery or store</button></section>
+        <section class="panel"><h2>Paying</h2>
+          <ul class="terms">${PAYMENTS.map(([v, short, , note]) => `<li><span class="pm pm-${v}" aria-hidden="true">${{ momo: "MoMo", airtel: "Airtel", card: "VISA", cod: "Cash" }[v]}</span><span><b>${short}</b>${note}</span></li>`).join("")}</ul></section>
+        <section class="panel"><h2>Prices &amp; age limits</h2>
+          <p>All prices are in Rwandan francs (RWF) and include 18% VAT. Items sold by weight are priced per kg and weighed when your order is picked.</p>
+          <p>Wine, spirits and tobacco are sold to adults aged 18 and over only. ID may be checked on delivery or pickup.</p></section>
+      </div>`;
+  }
+
   function notFound() {
     app.innerHTML = `<div class="panel empty"><h1>Page not found</h1><a class="btn primary" href="#/">Back to home</a></div>`;
   }
@@ -777,6 +804,7 @@
     else if (parts[0] === "order") orderDone(parts[1]);
     else if (parts[0] === "account") account();
     else if (parts[0] === "credits") credits();
+    else if (parts[0] === "help") help();
     else notFound();
 
     document.querySelectorAll("#subnav a, #subbarPill a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + path));
@@ -821,7 +849,7 @@
   });
 
   // Search: shorter placeholder on phones
-  const setPlaceholder = () => { $("#searchInput").placeholder = MOBILE.matches ? "Search Simba" : "Search everything at Simba online and in store"; };
+  const setPlaceholder = () => { $("#searchInput").placeholder = MOBILE.matches ? "Search Simba" : "Search for products, brands and more"; };
   setPlaceholder(); MOBILE.addEventListener("change", setPlaceholder);
   $("#searchForm").onsubmit = e => {
     e.preventDefault();
@@ -834,9 +862,7 @@
       <ul><li><a href="#/c/${c.id}" data-close>All ${esc(c.short)}</a></li>${c.subs.map(x => `<li><a href="#/c/${c.id}?sub=${x.id}" data-close>${esc(x.name)}</a></li>`).join("")}</ul></details></li>`).join("");
   $("#subnav").innerHTML = CATS.filter(c => c.id !== "smoking").map(c => `<a href="#/c/${c.id}">${esc(c.short)}</a>`).join("");
   // Yellow pill: Weekly Deals once real deals exist in deals.js, otherwise the (real) free pickup offer
-  $("#subbarPill").outerHTML = DEALS.length
-    ? `<a class="pill" id="subbarPill" href="#/deals">${svg(ICON.tag, 18)}Weekly Deals</a>`
-    : `<button type="button" class="pill" id="subbarPill" data-open-delivery>${svg(ICON.store, 18)}Free in-store pickup</button>`;
+  if (DEALS.length) $("#subbarPill").outerHTML = `<a class="pill" id="subbarPill" href="#/deals">${svg(ICON.tag, 18)}Offers</a>`;
 
   // Drawer / modal open-close with focus management
   const overlay = $("#overlay");

@@ -56,9 +56,14 @@ async function missingAlt(page) {
     check(await page.locator(".hero .slide").count() === 3 && await page.locator(".hero .slide:visible").count() === 1, "desktop: hero carousel with 3 slides, one shown");
     check(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('700 16px "Figtree"') && [...document.fonts].some(f => f.family.replace(/"/g, "") === "Figtree" && f.status === "loaded"); }), "font: Figtree loaded from /simba-shop/fonts/");
     check((await page.textContent(".slide.on a.btn")).trim() === "Shop Fresh Produce" && await page.getAttribute(".slide.on a.btn", "href") === "#/c/fresh", "desktop: Shop Fresh Produce button");
-    check((await page.textContent(".slide.on .feats")).includes("Free delivery") && (await page.textContent(".slide.on .feats")).includes("RWF 30,000"), "desktop: hero features use real delivery terms");
-    await page.click('.hero [data-slide="1"]');
-    check((await page.textContent(".slide.on a.btn")).trim() === "Shop Pantry" && await page.getAttribute('.dot[data-dot="1"]', "aria-current") === "true", "desktop: next arrow shows slide 2");
+    check((await page.textContent(".on-desk .pcard.yellow")).includes("RWF 30,000") && (await page.textContent(".on-desk .pcard.blue")).includes("pickup"), "desktop: promo cards beside the hero use real delivery and pickup terms");
+    check(!/Rewards|Weekly Savings/.test(await page.textContent("body")), "desktop: no invented rewards programme or savings");
+    check(await page.locator(".topbar .tb-link").count() === 2 && await page.locator("#deliveryBtn").isVisible(), "desktop: top bar with location, Store Locator and Help");
+    await page.click('.hero [data-dot="1"]');
+    check((await page.textContent(".slide.on a.btn")).trim() === "Shop Pantry" && await page.getAttribute('.dot[data-dot="1"]', "aria-current") === "true", "desktop: dot 2 shows slide 2");
+    await page.click(".topbar a.tb-link"); await page.waitForSelector(".help");
+    check((await page.textContent(".help")).includes("RWF 30,000"), "help page lists delivery terms");
+    await page.goto(BASE + "#/");
     check(!/%|Save |rating|in stock/i.test(await page.textContent("#app")), "desktop: no invented discounts, ratings or stock claims");
     check(await page.locator(".depts .dept").count() === 10, "desktop: 10 department tiles");
     check((await page.getAttribute("#deliveryBtn", "aria-label")).includes("Free delivery over RWF 30,000"), "desktop: free-delivery threshold on the delivery selector");
