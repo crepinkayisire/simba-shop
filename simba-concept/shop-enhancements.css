@@ -74,3 +74,44 @@ body.address-open{overflow:hidden}
 .sub-label small{color:var(--shop-green)!important;font-size:11px!important}
 @media(max-width:980px){.delivery-trigger{max-width:145px}.delivery-trigger strong{max-width:100px}.head-main{gap:10px}.search{max-width:none}}
 @media(max-width:700px){.head-main{position:relative}.delivery-trigger{order:4;flex-basis:100%;max-width:100%;min-height:36px;padding:2px 4px}.delivery-trigger .location-copy{display:flex;gap:5px;align-items:center}.delivery-trigger strong{max-width:220px}.delivery-trigger .pin{font-size:19px}.search{order:5;flex-basis:100%;margin-top:1px}.search-suggestions{left:-1px;right:-1px}.product-card{flex-basis:166px!important}.product-card .product-stage{height:154px!important}.product-card .cart-control{top:101px;right:13px}.gallery-card .gallery-image{height:155px!important}.gallery-card .cart-control{top:105px;right:13px}.gallery-card .gallery-price{font-size:16px!important}.gallery-card .gallery-name{font-size:12px!important}.category-rail .cat{flex-basis:138px!important}.category-rail .cat-circle{height:118px!important}.sub-image{height:105px!important}.sub-label b{font-size:11px!important}}
+
+/* Larger, consistent storefront typography. */
+@font-face{font-family:SimbaFigtree;src:url('fonts/figtree-latin.woff2') format('woff2');font-style:normal;font-weight:300 900;font-display:swap}
+body,button,input,select,textarea{font-family:SimbaFigtree,Arial,sans-serif!important}
+body{font-size:16px;line-height:1.45}
+h1,h2,h3,h4,.hero h1,.section-head h2,.gallery-head h1,.page-head h1,.page-hero h1,.detail-title{font-family:SimbaFigtree,Arial,sans-serif!important}
+.navrow a{font-size:15px!important;font-weight:700!important}
+.icon-link{font-size:15px!important}.head-actions{gap:17px}
+.search input{font-size:16px!important}.search button[type=submit]{font-size:15px!important}
+.delivery-trigger small{font-size:13px!important}.delivery-trigger strong{font-size:15px!important}
+.search-suggestions .suggest-head{font-size:13px!important}.search-suggestions a{font-size:15px!important}
+.breadcrumbs,.breadcrumb{font-size:14px!important}
+.section-head h2{font-size:clamp(28px,2.5vw,36px)!important}
+.section-head .kicker,.kicker,.eyebrow{font-size:13px!important}
+.section-head a,.section-head p{font-size:15px!important}
+.hero-slide p,.hero p,.hero-slide.hero-main p{font-size:18px!important;line-height:1.45!important}
+.category-rail .cat{flex-basis:171px!important}.category-rail .cat-circle{height:143px!important}
+.category-rail .cat-name{font-size:16px!important;line-height:1.25!important;min-height:58px}
+.sub-image{height:145px!important}.sub-label{min-height:79px!important}.sub-label b{font-size:16px!important;line-height:1.23!important}.sub-label small{font-size:13px!important}
+.gallery-head p,.page-head p,.page-hero p{font-size:17px!important;line-height:1.5!important}
+.gallery-card .gallery-price{font-size:22px!important;font-weight:800!important}
+.gallery-card .gallery-name{font-size:16px!important;line-height:1.35!important;min-height:61px!important}
+.gallery-card .gallery-info{gap:6px;padding:12px 14px 17px!important}
+.product-card{flex-basis:205px!important;min-height:320px!important}
+.product-card .product-stage{height:188px!important}
+.product-card .cart-control{top:135px}
+.product-card .product-info{padding:10px 14px 17px!important;gap:7px}
+.product-card .product-pricing strong{font-size:21px!important;font-weight:800!important}
+.product-card .product-info p{font-size:16px!important;line-height:1.35!important;min-height:64px!important}
+.product-intro h2{font-size:31px!important}.product-intro p{font-size:17px!important}.product-row{grid-template-columns:260px minmax(0,1fr)!important}
+.filter-chip{font-size:15px!important}.section-title{font-size:30px!important}
+.page-hero h1{font-size:clamp(36px,3.7vw,56px)!important}.page-head h1{font-size:clamp(34px,3.2vw,48px)!important}
+.cart-row h3{font-size:18px!important}.cart-row p,.summary-line,.choice,.info-tile p,.profile-tile p,.step-tile p,.contact-item p{font-size:16px!important}
+.order-summary h2,.form-panel h2{font-size:24px!important}.field{font-size:15px!important}.field input,.field textarea,.field select{font-size:16px!important}.notice,.form-note,.summary-note{font-size:15px!important}
+.detail-category{font-size:15px!important}.detail-meta{font-size:16px!important}.detail-tabs button{font-size:17px!important}.info-row p{font-size:15px!important}.info-row b{font-size:16px!important}
+.address-dialog p{font-size:15px!important}.address-dialog label{font-size:14px!important}.address-dialog input{font-size:16px!important}.address-dialog .address-preview{font-size:14px!important}
+.site-footer p,.foot p,.foot-links a,.footer-links a{font-size:14px!important}
+@media(max-width:900px){.navrow a{font-size:14px!important}.head-actions{gap:12px}.delivery-trigger strong{font-size:14px!important}}
+@media(min-width:701px) and (max-width:900px){.head-main{height:auto;min-height:70px;flex-wrap:wrap;padding:10px 0}.head-main .search{order:5;flex-basis:100%;max-width:none}.head-actions{margin-left:auto}}
+@media(max-width:700px){.category-rail .cat-name{font-size:16px!important}.sub-label b{font-size:15px!important}.gallery-card .gallery-name{font-size:16px!important;min-height:86px!important}.product-card .product-info p{font-size:16px!important}}
+@media(max-width:700px){.hero-slide p,.hero p,.hero-slide.hero-main p{font-size:16px!important}.category-rail .cat{flex-basis:150px!important}.category-rail .cat-circle{height:127px!important}.category-rail .cat-name{font-size:15px!important;min-height:54px}.sub-image{height:122px!important}.sub-label{min-height:82px!important}.sub-label b{font-size:14px!important}.sub-label small{font-size:12px!important}.gallery-card .gallery-price{font-size:19px!important}.gallery-card .gallery-name{font-size:14px!important;min-height:75px!important}.gallery-card .gallery-info{padding:10px 11px 14px!important}.product-card{flex-basis:182px!important;min-height:308px!important}.product-card .product-stage{height:164px!important}.product-card .cart-control{top:111px}.product-card .product-pricing strong{font-size:19px!important}.product-card .product-info p{font-size:15px!important;min-height:64px!important}.product-row{grid-template-columns:1fr!important}.product-intro p{font-size:16px!important}.section-head h2{font-size:29px!important}.page-head p,.gallery-head p,.page-hero p{font-size:16px!important}.page-head h1{font-size:35px!important}.detail-tabs button{font-size:15px!important}}
