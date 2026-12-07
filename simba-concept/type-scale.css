@@ -1,14 +1,14 @@
-/* Walmart-inspired scale, set in Simba's licensed Figtree font. */
+/* Walmart-inspired scale, enlarged by 20%, set in Simba's licensed Figtree font. */
 :root{
-  --type-caption:12px;
-  --type-small:14px;
-  --type-body:16px;
-  --type-large:18px;
-  --type-heading-small:20px;
-  --type-heading-medium:24px;
-  --type-heading-large:32px;
-  --type-display-small:36px;
-  --type-display-large:42px;
+  --type-caption:14.4px;
+  --type-small:16.8px;
+  --type-body:19.2px;
+  --type-large:21.6px;
+  --type-heading-small:24px;
+  --type-heading-medium:28.8px;
+  --type-heading-large:38.4px;
+  --type-display-small:43.2px;
+  --type-display-large:50.4px;
 }
 body{font-size:var(--type-body)!important;line-height:1.5!important}
 .navrow a,.breadcrumbs,.breadcrumb,.catalog-note,.filter-chip,.detail-category,.detail-meta,.info-row p,.summary-note,.form-note,.notice,.footer-links a,.foot-links a{font-size:var(--type-small)!important;line-height:1.45!important}
@@ -30,16 +30,17 @@ body{font-size:var(--type-body)!important;line-height:1.5!important}
 .product-card .product-info p{min-height:68px!important}
 .address-dialog p,.address-dialog .address-preview,.search-suggestions a,.field,.summary-line,.choice,.cart-row p,.info-tile p,.profile-tile p,.step-tile p,.contact-item p{font-size:var(--type-body)!important;line-height:1.45!important}
 .site-footer p,.foot p{font-size:var(--type-small)!important}
-/* Preserve the previously approved cart control specification. */
-.product-card .cart-add,.gallery-card .cart-add,.product-card .cart-quantity output,.gallery-card .cart-quantity output{font-size:20px!important;font-weight:600!important}
-.product-card .cart-symbol,.gallery-card .cart-symbol,.product-card .cart-quantity button,.gallery-card .cart-quantity button{font-size:22px!important;font-weight:700!important}
+/* Keep cart controls at 50px high while enlarging their text. */
+.product-card .cart-add,.gallery-card .cart-add,.product-card .cart-quantity output,.gallery-card .cart-quantity output{font-size:24px!important;font-weight:600!important}
+.product-card .cart-symbol,.gallery-card .cart-symbol,.product-card .cart-quantity button,.gallery-card .cart-quantity button{font-size:26.4px!important;font-weight:700!important}
 .product-card .cart-add,.gallery-card .cart-add,.product-card .cart-quantity,.gallery-card .cart-quantity{height:50px!important}
 @media(max-width:700px){
-  :root{--type-heading-small:18px;--type-heading-medium:20px;--type-heading-large:24px;--type-display-small:28px;--type-display-large:32px}
+  :root{--type-heading-small:21.6px;--type-heading-medium:24px;--type-heading-large:28.8px;--type-display-small:33.6px;--type-display-large:38.4px}
   .hero-slide p,.hero-slide.hero-main p,.hero p,.gallery-head p,.page-head p,.page-hero p,.banner p,.product-intro p{font-size:var(--type-body)!important}
   .navrow a,.delivery-trigger strong{font-size:var(--type-small)!important}
   .gallery-card .gallery-price,.product-card .product-pricing strong{font-size:var(--type-heading-small)!important}
   .gallery-card .gallery-name{min-height:88px!important}
   .product-card .product-info p{min-height:72px!important}
   .sub-label{min-height:86px!important}
+  .category-rail .cat{min-width:130px!important}
 }
