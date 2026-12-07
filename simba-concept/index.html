@@ -230,7 +230,7 @@
     }
     .navrow .shell{gap:clamp(12px,1.5vw,26px);overflow-x:auto;scrollbar-width:none}.navrow .shell::-webkit-scrollbar{display:none}
   </style>
-</head>
+<link rel="stylesheet" href="shop-enhancements.css"></head>
 <body>
 <header>
   <div class="shell head-main">
@@ -370,5 +370,5 @@
   });
   document.querySelectorAll('.favorite-toggle').forEach(button=>{const name=button.closest('.product-card').querySelector('.product-info p').textContent,key=`home:${name}`;let saved;try{saved=JSON.parse(localStorage.getItem('simba-concept-favorites')||'[]').includes(key)}catch{saved=false}button.setAttribute('aria-pressed',String(saved));button.addEventListener('click',()=>{const values=JSON.parse(localStorage.getItem('simba-concept-favorites')||'[]'),next=values.includes(key)?values.filter(value=>value!==key):[...values,key];localStorage.setItem('simba-concept-favorites',JSON.stringify(next));const active=next.includes(key);button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',`${active?'Remove':'Save'} ${name}`);showToast(active?'Saved to favorites':'Removed from favorites')})});
 </script>
-</body>
+<script src="catalog-data.js"></script><script src="featured-data.js"></script><script src="shop-enhancements.js" defer></script></body>
 </html>
