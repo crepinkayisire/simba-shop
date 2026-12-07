@@ -114,4 +114,13 @@ h1,h2,h3,h4,.hero h1,.section-head h2,.gallery-head h1,.page-head h1,.page-hero 
 @media(max-width:900px){.navrow a{font-size:14px!important}.head-actions{gap:12px}.delivery-trigger strong{font-size:14px!important}}
 @media(min-width:701px) and (max-width:900px){.head-main{height:auto;min-height:70px;flex-wrap:wrap;padding:10px 0}.head-main .search{order:5;flex-basis:100%;max-width:none}.head-actions{margin-left:auto}}
 @media(max-width:700px){.category-rail .cat-name{font-size:16px!important}.sub-label b{font-size:15px!important}.gallery-card .gallery-name{font-size:16px!important;min-height:86px!important}.product-card .product-info p{font-size:16px!important}}
+
+/* Keep Add and quantity controls at the bottom of each product card. */
+.product-card,.gallery-card{display:flex!important;flex-direction:column!important}
+.product-card{min-height:365px!important}
+.product-card .product-info,.gallery-card .gallery-info{flex:1!important;display:flex!important;flex-direction:column!important}
+.product-card .cart-control,.gallery-card .cart-control{position:static!important;inset:auto!important;width:100%!important;margin-top:auto!important;filter:none!important;order:3!important;padding-top:12px}
+.gallery-card .cart-control{padding-top:14px}
+.product-card .cart-add,.product-card .cart-quantity,.gallery-card .cart-add,.gallery-card .cart-quantity{width:100%!important}
+@media(max-width:700px){.product-card{min-height:350px!important}.product-card .cart-control,.gallery-card .cart-control{padding-top:10px}}
 @media(max-width:700px){.hero-slide p,.hero p,.hero-slide.hero-main p{font-size:16px!important}.category-rail .cat{flex-basis:150px!important}.category-rail .cat-circle{height:127px!important}.category-rail .cat-name{font-size:15px!important;min-height:54px}.sub-image{height:122px!important}.sub-label{min-height:82px!important}.sub-label b{font-size:14px!important}.sub-label small{font-size:12px!important}.gallery-card .gallery-price{font-size:19px!important}.gallery-card .gallery-name{font-size:14px!important;min-height:75px!important}.gallery-card .gallery-info{padding:10px 11px 14px!important}.product-card{flex-basis:182px!important;min-height:308px!important}.product-card .product-stage{height:164px!important}.product-card .cart-control{top:111px}.product-card .product-pricing strong{font-size:19px!important}.product-card .product-info p{font-size:15px!important;min-height:64px!important}.product-row{grid-template-columns:1fr!important}.product-intro p{font-size:16px!important}.section-head h2{font-size:29px!important}.page-head p,.gallery-head p,.page-hero p{font-size:16px!important}.page-head h1{font-size:35px!important}.detail-tabs button{font-size:15px!important}}
