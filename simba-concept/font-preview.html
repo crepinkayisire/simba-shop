@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Font options · Simba Supermarket</title>
+  <style>
+    @font-face{font-family:SimbaFigtree;src:url('fonts/figtree-latin.woff2') format('woff2');font-style:normal;font-weight:300 900;font-display:swap}
+    @font-face{font-family:Inter;src:url('fonts/inter-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+    @font-face{font-family:'DM Sans';src:url('fonts/dmsans-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+    @font-face{font-family:'Plus Jakarta Sans';src:url('fonts/plusjakartasans-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+    @font-face{font-family:Manrope;src:url('fonts/manrope-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+    @font-face{font-family:'Nunito Sans';src:url('fonts/nunitosans-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+    :root{--ink:#142238;--muted:#586675;--orange:#f56b05;--line:#e4e7e8;--bg:#faf9f6}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 SimbaFigtree,Arial,sans-serif}
+    header{background:#fff;border-bottom:1px solid var(--line)}
+    .wrap{width:min(1200px,calc(100% - 40px));margin:auto}
+    .top{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .top img{width:210px;max-width:56vw;height:auto}
+    a{color:var(--orange);font-weight:700;text-decoration:none}
+    main{padding:42px 0 64px}
+    .intro{max-width:800px;margin-bottom:32px}
+    .eyebrow{text-transform:uppercase;color:#ba4c04;font-size:12px;letter-spacing:.13em;font-weight:800}
+    h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.04em;margin:10px 0}
+    .intro p{font-size:18px;color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .sample{font-family:var(--sample-font),Arial,sans-serif;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 3px 12px #1d28300b;padding:26px;min-width:0}
+    .sample.current{border:2px solid var(--orange);padding:25px}
+    .sample-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+    .sample-head strong{font-size:24px;line-height:1.2}
+    .badge{font:700 12px/1.1 SimbaFigtree,Arial,sans-serif;border-radius:30px;background:#fff0e5;color:#ad4703;padding:8px 10px;white-space:nowrap}
+    .hero-copy{border-radius:15px;background:#f3f8f3;padding:22px;margin-bottom:18px}
+    .hero-copy small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#44664f}
+    .hero-copy h2{font-size:32px;line-height:1.12;letter-spacing:-.035em;margin:8px 0 10px;font-weight:700}
+    .hero-copy p{font-size:16px;line-height:1.5;margin:0;color:#344f3b}
+    .product{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:15px;padding:14px}
+    .product img{width:100px;height:100px;object-fit:contain;background:#f9f9f8;border-radius:10px}
+    .product-text{min-width:0;flex:1}
+    .product-price{font-size:20px;font-weight:700;line-height:1.2}
+    .product-name{font-size:16px;line-height:1.35;margin:5px 0 10px}
+    .add{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 23px;border:1.5px solid var(--orange);border-radius:26px;background:#fff;color:#d95706;font:600 20px/1 var(--sample-font),Arial,sans-serif}
+    .add span{font-size:22px;font-weight:700}
+    .note{font-size:14px;line-height:1.45;color:var(--muted);margin:18px 0 0}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.sample{padding:20px}.sample.current{padding:19px}.top{min-height:70px}.product img{width:84px;height:84px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap top"><img src="assets/simba-horizontal-logo.png" alt="Simba Supermarket"><a href="index.html">Back to Simba →</a></div></header>
+  <main class="wrap">
+    <div class="intro"><span class="eyebrow">Typography comparison</span><h1>Choose a font for Simba</h1><p>Each sample uses the same wording and font sizes, so you can compare the typeface itself. Figtree is the current site font; the other five are open source options.</p></div>
+    <div class="grid">
+      <section class="sample current" style="--sample-font:SimbaFigtree"><div class="sample-head"><strong>Figtree</strong><span class="badge">Current</span></div><div class="hero-copy"><small>Freshness you can trust</small><h2>Fresh Groceries Every Day.</h2><p>Fill your basket with farm fresh fruits, pantry staples, and everyday favorites.</p></div><div class="product"><img src="assets/featured-00.webp" alt=""><div class="product-text"><div class="product-price">RWF 5,900</div><div class="product-name">Kellogg’s Corn Flakes 500g</div><span class="add"><span>＋</span> Add</span></div></div><p class="note">Friendly, clear, and already used across Simba.</p></section>
+      <section class="sample" style="--sample-font:Inter"><div class="sample-head"><strong>Inter</strong></div><div class="hero-copy"><small>Freshness you can trust</small><h2>Fresh Groceries Every Day.</h2><p>Fill your basket with farm fresh fruits, pantry staples, and everyday favorites.</p></div><div class="product"><img src="assets/featured-00.webp" alt=""><div class="product-text"><div class="product-price">RWF 5,900</div><div class="product-name">Kellogg’s Corn Flakes 500g</div><span class="add"><span>＋</span> Add</span></div></div><p class="note">Compact and crisp for dense product pages.</p></section>
+      <section class="sample" style="--sample-font:'DM Sans'"><div class="sample-head"><strong>DM Sans</strong></div><div class="hero-copy"><small>Freshness you can trust</small><h2>Fresh Groceries Every Day.</h2><p>Fill your basket with farm fresh fruits, pantry staples, and everyday favorites.</p></div><div class="product"><img src="assets/featured-00.webp" alt=""><div class="product-text"><div class="product-price">RWF 5,900</div><div class="product-name">Kellogg’s Corn Flakes 500g</div><span class="add"><span>＋</span> Add</span></div></div><p class="note">Smooth and balanced, with a familiar store feel.</p></section>
+      <section class="sample" style="--sample-font:'Plus Jakarta Sans'"><div class="sample-head"><strong>Plus Jakarta Sans</strong></div><div class="hero-copy"><small>Freshness you can trust</small><h2>Fresh Groceries Every Day.</h2><p>Fill your basket with farm fresh fruits, pantry staples, and everyday favorites.</p></div><div class="product"><img src="assets/featured-00.webp" alt=""><div class="product-text"><div class="product-price">RWF 5,900</div><div class="product-name">Kellogg’s Corn Flakes 500g</div><span class="add"><span>＋</span> Add</span></div></div><p class="note">Rounded, modern letterforms with a little more personality.</p></section>
+      <section class="sample" style="--sample-font:Manrope"><div class="sample-head"><strong>Manrope</strong></div><div class="hero-copy"><small>Freshness you can trust</small><h2>Fresh Groceries Every Day.</h2><p>Fill your basket with farm fresh fruits, pantry staples, and everyday favorites.</p></div><div class="product"><img src="assets/featured-00.webp" alt=""><div class="product-text"><div class="product-price">RWF 5,900</div><div class="product-name">Kellogg’s Corn Flakes 500g</div><span class="add"><span>＋</span> Add</span></div></div><p class="note">Strong headings and clean numerals.</p></section>
+      <section class="sample" style="--sample-font:'Nunito Sans'"><div class="sample-head"><strong>Nunito Sans</strong></div><div class="hero-copy"><small>Freshness you can trust</small><h2>Fresh Groceries Every Day.</h2><p>Fill your basket with farm fresh fruits, pantry staples, and everyday favorites.</p></div><div class="product"><img src="assets/featured-00.webp" alt=""><div class="product-text"><div class="product-price">RWF 5,900</div><div class="product-name">Kellogg’s Corn Flakes 500g</div><span class="add"><span>＋</span> Add</span></div></div><p class="note">Soft and approachable, especially for headings.</p></section>
+    </div>
+  </main>
+</body>
+</html>
