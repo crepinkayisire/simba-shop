@@ -6,6 +6,13 @@
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}};
   const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const form=document.querySelector('#searchForm'),input=document.querySelector('#searchInput');
+  if(form){
+    const searchButton=form.querySelector('button[type="submit"]');
+    if(searchButton){
+      searchButton.setAttribute('aria-label','Search');
+      searchButton.insertAdjacentHTML('beforeend','<svg class="mobile-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>');
+    }
+  }
 
   // Use one consistent, accessible mobile menu on every storefront page.
   const menuButton=document.querySelector('#menuButton'),mobileNav=document.querySelector('#nav');
@@ -42,13 +49,20 @@
     const trigger=document.createElement('button');trigger.type='button';trigger.className='delivery-trigger';trigger.id='deliveryTrigger';
     trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls','deliveryDialog');
     header.insertBefore(trigger,form);
+    const fulfillment=document.createElement('div');fulfillment.className='mobile-fulfillment';fulfillment.setAttribute('role','group');fulfillment.setAttribute('aria-label','Shopping method');
+    fulfillment.innerHTML='<button type="button" data-method="delivery" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v11H2zM14 9h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Deliver</button><button type="button" data-method="pickup" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 10l2-6h16l2 6M7 10v11M17 10v11M10 15h4"/></svg>Pick Up</button>';
+    header.insertBefore(fulfillment,form);
     const backdrop=document.createElement('div');backdrop.className='address-backdrop';backdrop.id='addressBackdrop';backdrop.hidden=true;
     backdrop.innerHTML=`<section class="address-dialog" id="deliveryDialog" role="dialog" aria-modal="true" aria-labelledby="addressTitle"><button class="address-close" type="button" aria-label="Close location selector">×</button><span class="address-icon" aria-hidden="true">⌖</span><h2 id="addressTitle">Where should we deliver?</h2><p>Set your location for this shopping preview. Delivery availability is confirmed by Simba when you place a real order.</p><form id="addressForm"><label>City<input name="city" autocomplete="address-level2" value="Kigali" required></label><label>Area or neighbourhood<input name="area" autocomplete="address-level3" placeholder="e.g. Kimihurura"></label><label>Street address or landmark<input name="street" autocomplete="street-address" placeholder="House, street or landmark"></label><button class="address-save" type="submit">Save location</button></form><div class="address-preview">Your selection is saved in this browser and prefilled at checkout.</div></section>`;
     document.body.append(backdrop);
     const addressForm=backdrop.querySelector('#addressForm');
     const saved=read(addressKey,{city:'Kigali',area:'',street:''});
-    const label=()=>{const value=read(addressKey,{city:'Kigali'});trigger.innerHTML=`<span class="pin" aria-hidden="true">⌖</span><span class="location-copy"><small>Deliver to</small><strong>${escapeHtml([value.area,value.city].filter(Boolean).join(', ')||'Set location')}</strong></span><span class="caret" aria-hidden="true">⌄</span>`;trigger.setAttribute('aria-label',`Delivery location: ${[value.area,value.city].filter(Boolean).join(', ')||'not set'}. Change location`)};
+    const label=()=>{const value=read(addressKey,{city:'Kigali'}),place=[value.area,value.city].filter(Boolean).join(', ')||'Set location',pickup=localStorage.getItem('simba-fulfillment-mode')==='pickup';trigger.innerHTML=`<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-13a7 7 0 1 0-14 0c0 6.8 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><span class="location-copy"><small>${pickup?'Pick up near':'Deliver to'}</small><strong>${escapeHtml(place)}</strong></span><span class="caret" aria-hidden="true">⌄</span>`;trigger.setAttribute('aria-label',`${pickup?'Pickup area':'Delivery location'}: ${place}. Change location`)};
     label();
+    const syncMethod=()=>{const mode=localStorage.getItem('simba-fulfillment-mode')==='pickup'?'pickup':'delivery';fulfillment.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.method===mode)));const checkout=document.querySelector('#checkoutForm');if(checkout?.elements.method){const radio=[...checkout.elements.method].find(item=>item.value===mode);if(radio&&!radio.checked){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}))}}label()};
+    fulfillment.addEventListener('click',event=>{const button=event.target.closest('button[data-method]');if(!button)return;localStorage.setItem('simba-fulfillment-mode',button.dataset.method);syncMethod()});
+    document.querySelector('#checkoutForm')?.querySelectorAll('input[name="method"]').forEach(radio=>radio.addEventListener('change',()=>{if(radio.checked){localStorage.setItem('simba-fulfillment-mode',radio.value);syncMethod()}}));
+    syncMethod();
     const close=()=>{backdrop.hidden=true;document.body.classList.remove('address-open');trigger.focus()};
     const open=()=>{const value=read(addressKey,{city:'Kigali',area:'',street:''});addressForm.elements.city.value=value.city||'Kigali';addressForm.elements.area.value=value.area||'';addressForm.elements.street.value=value.street||'';backdrop.hidden=false;document.body.classList.add('address-open');addressForm.elements.city.focus()};
     trigger.addEventListener('click',open);backdrop.querySelector('.address-close').addEventListener('click',close);
