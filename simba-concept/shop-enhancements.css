@@ -76,10 +76,10 @@ body.address-open{overflow:hidden}
 @media(max-width:700px){.head-main{position:relative}.delivery-trigger{order:4;flex-basis:100%;max-width:100%;min-height:36px;padding:2px 4px}.delivery-trigger .location-copy{display:flex;gap:5px;align-items:center}.delivery-trigger strong{max-width:220px}.delivery-trigger .pin{font-size:19px}.search{order:5;flex-basis:100%;margin-top:1px}.search-suggestions{left:-1px;right:-1px}.product-card{flex-basis:166px!important}.product-card .product-stage{height:154px!important}.product-card .cart-control{top:101px;right:13px}.gallery-card .gallery-image{height:155px!important}.gallery-card .cart-control{top:105px;right:13px}.gallery-card .gallery-price{font-size:16px!important}.gallery-card .gallery-name{font-size:12px!important}.category-rail .cat{flex-basis:138px!important}.category-rail .cat-circle{height:118px!important}.sub-image{height:105px!important}.sub-label b{font-size:11px!important}}
 
 /* Larger, consistent storefront typography. */
-@font-face{font-family:SimbaFigtree;src:url('fonts/figtree-latin.woff2') format('woff2');font-style:normal;font-weight:300 900;font-display:swap}
-body,button,input,select,textarea{font-family:SimbaFigtree,Arial,sans-serif!important}
+@font-face{font-family:SimbaDM;src:url('fonts/dmsans-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+body,body *,button,input,select,textarea{font-family:SimbaDM,Arial,sans-serif!important}
 body{font-size:16px;line-height:1.45}
-h1,h2,h3,h4,.hero h1,.section-head h2,.gallery-head h1,.page-head h1,.page-hero h1,.detail-title{font-family:SimbaFigtree,Arial,sans-serif!important}
+h1,h2,h3,h4,.hero h1,.section-head h2,.gallery-head h1,.page-head h1,.page-hero h1,.detail-title{font-family:SimbaDM,Arial,sans-serif!important}
 .navrow a{font-size:15px!important;font-weight:700!important}
 .icon-link{font-size:15px!important}.head-actions{gap:17px}
 .search input{font-size:16px!important}.search button[type=submit]{font-size:15px!important}
