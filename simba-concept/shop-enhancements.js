@@ -1,5 +1,5 @@
 (()=>{
-  const addressKey='simba-delivery-address',favoriteKey='simba-concept-favorites',fulfillmentKey='simba-fulfillment-mode';
+  const addressKey='simba-delivery-address',favoriteKey='simba-concept-favorites';
   const catalog=window.SIMBA_CATALOG||{categories:[]};
   const products=catalog.categories.flatMap(category=>category.subcategories.flatMap(sub=>sub.products.map(product=>({...product,categoryLabel:category.label,subTitle:sub.title,subId:sub.sub_id}))));
   const featured=window.SIMBA_FEATURED||[];
@@ -9,21 +9,20 @@
 
   // A saved delivery location is shared by the storefront and the checkout preview.
   const header=document.querySelector('.head-main');
-  const trigger=document.querySelector('#deliveryTrigger'),pickup=document.querySelector('#pickupTrigger');
-  if(header&&form&&trigger&&pickup){
+  if(header&&form){
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='delivery-trigger';trigger.id='deliveryTrigger';
     trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls','deliveryDialog');
+    header.insertBefore(trigger,form);
     const backdrop=document.createElement('div');backdrop.className='address-backdrop';backdrop.id='addressBackdrop';backdrop.hidden=true;
     backdrop.innerHTML=`<section class="address-dialog" id="deliveryDialog" role="dialog" aria-modal="true" aria-labelledby="addressTitle"><button class="address-close" type="button" aria-label="Close location selector">×</button><span class="address-icon" aria-hidden="true">⌖</span><h2 id="addressTitle">Where should we deliver?</h2><p>Set your location for this shopping preview. Delivery availability is confirmed by Simba when you place a real order.</p><form id="addressForm"><label>City<input name="city" autocomplete="address-level2" value="Kigali" required></label><label>Area or neighbourhood<input name="area" autocomplete="address-level3" placeholder="e.g. Kimihurura"></label><label>Street address or landmark<input name="street" autocomplete="street-address" placeholder="House, street or landmark"></label><button class="address-save" type="submit">Save location</button></form><div class="address-preview">Your selection is saved in this browser and prefilled at checkout.</div></section>`;
     document.body.append(backdrop);
     const addressForm=backdrop.querySelector('#addressForm');
     const saved=read(addressKey,{city:'Kigali',area:'',street:''});
-    const label=()=>{const value=read(addressKey,{city:'Kigali'});const place=[value.area,value.city].filter(Boolean).join(', ')||'not set';trigger.setAttribute('aria-label',`Deliver to ${place}. Change location`);trigger.title=`Deliver to ${place}`};
+    const label=()=>{const value=read(addressKey,{city:'Kigali'});trigger.innerHTML=`<span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg></span><span class="location-copy"><small>Deliver to</small><strong>${escapeHtml([value.area,value.city].filter(Boolean).join(', ')||'Set location')}</strong></span><span class="caret" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 6 5 5 5-5"/></svg></span>`;trigger.setAttribute('aria-label',`Delivery location: ${[value.area,value.city].filter(Boolean).join(', ')||'not set'}. Change location`)};
     label();
-    const setMode=mode=>{localStorage.setItem(fulfillmentKey,JSON.stringify(mode));trigger.classList.toggle('is-active',mode==='delivery');pickup.classList.toggle('is-active',mode==='pickup');trigger.setAttribute('aria-pressed',String(mode==='delivery'));pickup.setAttribute('aria-pressed',String(mode==='pickup'));const checkout=document.querySelector('#checkoutForm');if(checkout?.elements.method){checkout.querySelector(`input[name="method"][value="${mode}"]`).checked=true;checkout.querySelector(`input[name="method"][value="${mode}"]`).dispatchEvent(new Event('change',{bubbles:true}))}};
-    setMode(read(fulfillmentKey,'delivery')==='pickup'?'pickup':'delivery');
     const close=()=>{backdrop.hidden=true;document.body.classList.remove('address-open');trigger.focus()};
     const open=()=>{const value=read(addressKey,{city:'Kigali',area:'',street:''});addressForm.elements.city.value=value.city||'Kigali';addressForm.elements.area.value=value.area||'';addressForm.elements.street.value=value.street||'';backdrop.hidden=false;document.body.classList.add('address-open');addressForm.elements.city.focus()};
-    trigger.addEventListener('click',()=>{setMode('delivery');open()});pickup.addEventListener('click',()=>setMode('pickup'));backdrop.querySelector('.address-close').addEventListener('click',close);
+    trigger.addEventListener('click',open);backdrop.querySelector('.address-close').addEventListener('click',close);
     backdrop.addEventListener('click',event=>{if(event.target===backdrop)close()});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!backdrop.hidden)close()});
     addressForm.addEventListener('submit',event=>{event.preventDefault();const value={city:addressForm.elements.city.value.trim(),area:addressForm.elements.area.value.trim(),street:addressForm.elements.street.value.trim()};localStorage.setItem(addressKey,JSON.stringify(value));label();prefillCheckout(value);close()});
@@ -51,28 +50,6 @@
     input.addEventListener('keydown',event=>{if(suggestions.hidden)return;const links=[...suggestions.querySelectorAll('a')];if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();active=(active+(event.key==='ArrowDown'?1:-1)+links.length)%links.length;links.forEach((link,index)=>link.dataset.active=String(index===active))}else if(event.key==='Enter'&&active>=0){event.preventDefault();location.href=links[active].href}else if(event.key==='Escape'){event.preventDefault();close()}});
     document.addEventListener('pointerdown',event=>{if(!form.contains(event.target))close()});
     document.addEventListener('submit',event=>{if(event.target!==form)return;event.preventDefault();event.stopImmediatePropagation();location.href=`search.html?q=${encodeURIComponent(input.value.trim())}`},true);
-  }
-
-  const filterButton=document.querySelector('#searchFilter');
-  if(form&&filterButton){
-    const panel=document.createElement('div');panel.className='search-filter-panel';panel.id='searchFilterPanel';panel.hidden=true;
-    panel.innerHTML=`<strong>Browse categories</strong>${catalog.categories.map(category=>`<a href="${escapeHtml(category.page)}">${escapeHtml(category.label)}</a>`).join('')}`;
-    form.append(panel);
-    const close=()=>{panel.hidden=true;filterButton.setAttribute('aria-expanded','false')};
-    filterButton.addEventListener('click',()=>{const open=panel.hidden;document.querySelector('#searchSuggestions')?.setAttribute('hidden','');panel.hidden=!open;filterButton.setAttribute('aria-expanded',String(open))});
-    document.addEventListener('pointerdown',event=>{if(!form.contains(event.target))close()});
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){close();filterButton.focus()}});
-  }
-
-  const allCategories=document.querySelector('.navrow .all'),mainNav=document.querySelector('#nav');
-  if(allCategories&&mainNav){
-    const panel=document.createElement('div');panel.className='nav-categories-panel';panel.id='navCategoriesPanel';panel.hidden=true;
-    panel.innerHTML=`<strong>Shop by category</strong>${catalog.categories.map(category=>`<a href="${escapeHtml(category.page)}">${escapeHtml(category.label)}</a>`).join('')}`;
-    mainNav.append(panel);allCategories.setAttribute('aria-controls',panel.id);allCategories.setAttribute('aria-expanded','false');
-    const close=()=>{panel.hidden=true;allCategories.setAttribute('aria-expanded','false')};
-    allCategories.addEventListener('click',event=>{event.preventDefault();const open=panel.hidden;panel.hidden=!open;allCategories.setAttribute('aria-expanded',String(open))});
-    document.addEventListener('pointerdown',event=>{if(!mainNav.contains(event.target))close()});
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){close();allCategories.focus()}});
   }
 
   // Favorite hearts work on home, gallery, search, and collection product cards.
