@@ -2,6 +2,12 @@
 .hero{height:312px!important}
 .hero-main-content{padding-top:38px!important;padding-bottom:30px!important}
 
+/* Let category labels sit below the photos without a white card footer. */
+.category-rail .cat{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;text-align:center!important}
+.category-rail .cat:hover,.category-rail .cat:focus-visible{border:0!important;box-shadow:none!important}
+.category-rail .cat-circle{border-radius:20px!important}
+.category-rail .cat-name{padding:0!important;margin:10px auto 0!important;min-height:0!important;text-align:center!important}
+
 @media(max-width:700px){
   .hero{height:252px!important;margin-bottom:22px!important}
   .hero-main{min-height:0!important}
