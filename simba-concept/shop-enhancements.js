@@ -7,6 +7,35 @@
   const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const form=document.querySelector('#searchForm'),input=document.querySelector('#searchInput');
 
+  // Use one consistent, accessible mobile menu on every storefront page.
+  const menuButton=document.querySelector('#menuButton'),mobileNav=document.querySelector('#nav');
+  if(menuButton&&mobileNav){
+    menuButton.setAttribute('aria-controls','nav');
+    const closeMenu=(restoreFocus=false)=>{
+      mobileNav.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      menuButton.setAttribute('aria-expanded','false');
+      menuButton.setAttribute('aria-label','Open menu');
+      menuButton.textContent='☰';
+      if(restoreFocus)menuButton.focus();
+    };
+    menuButton.addEventListener('click',event=>{
+      event.stopImmediatePropagation(); // Supersede the older page-specific toggle.
+      if(mobileNav.classList.contains('open')){closeMenu();return}
+      document.documentElement.style.setProperty('--mobile-header-height',`${Math.ceil(document.querySelector('header').getBoundingClientRect().height)}px`);
+      mobileNav.classList.add('open');
+      document.body.classList.add('menu-open');
+      menuButton.setAttribute('aria-expanded','true');
+      menuButton.setAttribute('aria-label','Close menu');
+      menuButton.textContent='×';
+      const suggestions=document.querySelector('#searchSuggestions');if(suggestions)suggestions.hidden=true;
+    },true);
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mobileNav.classList.contains('open'))closeMenu(true)});
+    document.addEventListener('pointerdown',event=>{if(mobileNav.classList.contains('open')&&!event.target.closest('header'))closeMenu()});
+    mobileNav.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu()});
+    window.addEventListener('resize',()=>{if(innerWidth>700&&mobileNav.classList.contains('open'))closeMenu()});
+  }
+
   // A saved delivery location is shared by the storefront and the checkout preview.
   const header=document.querySelector('.head-main');
   if(header&&form){

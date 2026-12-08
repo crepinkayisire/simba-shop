@@ -124,3 +124,27 @@ h1,h2,h3,h4,.hero h1,.section-head h2,.gallery-head h1,.page-head h1,.page-hero 
 .product-card .cart-add,.product-card .cart-quantity,.gallery-card .cart-add,.gallery-card .cart-quantity{width:100%!important}
 @media(max-width:700px){.product-card{min-height:350px!important}.product-card .cart-control,.gallery-card .cart-control{padding-top:10px}}
 @media(max-width:700px){.hero-slide p,.hero p,.hero-slide.hero-main p{font-size:16px!important}.category-rail .cat{flex-basis:150px!important}.category-rail .cat-circle{height:127px!important}.category-rail .cat-name{font-size:15px!important;min-height:54px}.sub-image{height:122px!important}.sub-label{min-height:82px!important}.sub-label b{font-size:14px!important}.sub-label small{font-size:12px!important}.gallery-card .gallery-price{font-size:19px!important}.gallery-card .gallery-name{font-size:14px!important;min-height:75px!important}.gallery-card .gallery-info{padding:10px 11px 14px!important}.product-card{flex-basis:182px!important;min-height:308px!important}.product-card .product-stage{height:164px!important}.product-card .cart-control{top:111px}.product-card .product-pricing strong{font-size:19px!important}.product-card .product-info p{font-size:15px!important;min-height:64px!important}.product-row{grid-template-columns:1fr!important}.product-intro p{font-size:16px!important}.section-head h2{font-size:29px!important}.page-head p,.gallery-head p,.page-hero p{font-size:16px!important}.page-head h1{font-size:35px!important}.detail-tabs button{font-size:15px!important}}
+
+/* Mobile navigation is a full list below the header. */
+@media(max-width:700px){
+  header{z-index:30}
+  body.menu-open{overflow:hidden}
+  body.menu-open::before{content:"";position:fixed;inset:0;background:#10221999;z-index:29}
+  .mobile-menu{display:grid!important;place-items:center;width:44px;height:44px;padding:0!important;border:1px solid #e1e8df!important;border-radius:12px;background:#f7f9f5!important;color:#183f29;font-size:25px;line-height:1;cursor:pointer}
+  .mobile-menu[aria-expanded="true"]{background:#e9f3e8!important;border-color:#b9d4ba!important}
+  .head-actions .icon-link{min-width:40px;min-height:44px;justify-content:center}
+  .head-main .search{min-width:0!important;width:100%;max-width:100%}
+  .navrow{position:absolute;top:100%;left:0;right:0;z-index:31;border-top:1px solid #e6e8df;background:#fff;box-shadow:0 18px 30px #10221926}
+  .navrow.open{display:block}
+  .navrow .shell{height:auto!important;max-height:calc(100dvh - var(--mobile-header-height, 170px));min-height:0!important;display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;padding:8px 0 18px!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:auto}
+  .navrow a{display:flex!important;align-items:center;min-height:51px;padding:11px 14px!important;border-bottom:1px solid #edf0eb;color:#25372a!important;font-size:16px!important;font-weight:700!important;white-space:normal!important}
+  .navrow a:hover,.navrow a:focus-visible{background:#f3f8f1;color:#db5d05!important;outline-offset:-3px}
+  .navrow .all{color:#245b37!important;background:#f2f8f0;border-radius:10px;margin-bottom:6px}
+  .navrow .right{margin:5px 0 0!important;color:#e96308!important;border-bottom:0}
+}
+@media(max-width:390px){
+  .brand img.brand-logo{width:132px!important}
+  .head-actions{gap:3px!important}
+  .head-actions .icon-link{min-width:35px}
+  .mobile-menu{width:42px;height:42px}
+}
