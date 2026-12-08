@@ -1,95 +1,120 @@
-/* Shared Simba header, based on the supplied menu reference. */
+/* Shared navigation, based on the latest Simba menu reference. */
 header{background:#fff!important;border-bottom:0!important}
-header .head-main.shell,header .navrow .shell{width:min(1840px,calc(100% - 64px))!important;max-width:none!important}
-header .head-main{height:88px!important;min-height:88px!important;display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:0!important;padding:0!important}
-header .brand{display:flex!important;align-items:center!important;flex:0 0 auto!important;min-width:0!important;margin-right:26px!important}
-header .brand-logo{width:235px!important;max-width:100%!important;max-height:72px!important;object-fit:contain!important}
-header .delivery-trigger{order:0!important;flex:0 0 auto!important;max-width:205px!important;min-height:50px!important;padding:3px 25px!important;margin-right:26px!important;border-left:1px solid #e5e5e5!important;border-right:1px solid #e5e5e5!important;border-radius:0!important;gap:12px!important;color:#111!important}
-header .delivery-trigger:hover,header .delivery-trigger:focus-visible{background:#fff8f2!important}
-header .delivery-trigger .pin{width:30px;height:30px;flex:none;display:grid;place-items:center;color:#116c43!important}
-header .delivery-trigger .pin svg{width:28px;height:28px;display:block}
-header .delivery-trigger .location-copy{gap:0!important}
-header .delivery-trigger small{font-size:13px!important;line-height:1.2!important;font-weight:400!important;color:#141414!important}
-header .delivery-trigger strong{font-size:17px!important;line-height:1.25!important;font-weight:700!important;color:#111!important;max-width:115px!important}
-header .delivery-trigger .caret{display:grid;place-items:center;color:#111!important;margin-top:13px}
-header .delivery-trigger .caret svg{width:14px;height:14px}
-header .search{order:0!important;display:flex!important;align-items:center!important;flex:1 1 600px!important;width:auto!important;max-width:none!important;min-width:175px!important;height:54px!important;margin:0!important;background:#fafafa!important;border:1px solid #d6d6d6!important;border-radius:999px!important;box-shadow:none!important}
-header .search:focus-within{background:#fff!important;border-color:#e76200!important;box-shadow:0 0 0 3px #f6751620!important}
-header .search svg{width:23px!important;height:23px!important;margin:0 14px 0 20px!important;flex:none!important;color:#3b4147!important}
-header .search input{font-size:16px!important;font-weight:400!important;color:#242424!important;min-width:0!important;padding:0!important}
-header .search input::placeholder{color:#707070!important;opacity:1}
-header .search button[type=submit]{height:54px!important;min-width:128px!important;padding:0 24px!important;border-radius:999px!important;background:linear-gradient(120deg,#ff7908,#ef5900)!important;color:#fff!important;font-size:17px!important;font-weight:700!important}
-header .head-actions{display:flex!important;align-items:center!important;flex:0 0 auto!important;margin-left:28px!important;padding-left:26px!important;border-left:1px solid #e5e5e5!important;gap:22px!important}
-header .icon-link{display:inline-flex!important;align-items:center!important;gap:9px!important;color:#111!important;font-size:16px!important;font-weight:600!important;white-space:nowrap!important}
-header .icon-link svg{width:24px!important;height:24px!important;stroke-width:1.8!important}
-header .icon-link .label{display:inline!important}
-header .icon-link .count{min-width:24px!important;height:24px!important;padding:0 5px!important;margin-left:-4px!important;background:#ef6408!important;color:#fff!important;font-size:12px!important;font-weight:800!important}
+header .head-main.shell,header .navrow .shell{width:min(1940px,calc(100% - 80px))!important;max-width:none!important}
+header .head-main{height:116px!important;min-height:116px!important;padding:0!important;display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:28px!important}
+header .brand{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;white-space:nowrap!important}
+header .brand-icon{display:block;width:72px;height:72px;object-fit:contain}
+header .brand-copy{display:grid;gap:0;line-height:1}
+header .brand-copy strong{font-size:37px;font-weight:800;letter-spacing:.015em;color:#fa5b00}
+header .brand-copy small{font-size:20px;font-weight:800;letter-spacing:-.02em;color:#111}
+header .search{position:relative!important;order:0!important;display:flex!important;align-items:center!important;flex:1 1 680px!important;max-width:none!important;min-width:180px!important;height:70px!important;margin:0!important;background:#fff!important;border:1.5px solid #dedede!important;border-radius:999px!important;box-shadow:0 1px 3px #00000008!important;overflow:visible!important}
+header .search:focus-within{border-color:#f76a16!important;box-shadow:0 0 0 3px #f76a161c!important}
+header .search .search-glass{width:27px!important;height:27px!important;flex:none!important;margin:0 20px 0 29px!important;color:#232323!important}
+header .search input{flex:1!important;min-width:0!important;font-size:19px!important;color:#222!important;background:transparent!important;border:0!important;outline:0!important;padding:0!important}
+header .search input::placeholder{color:#686868!important;opacity:1}
+header .search-filter{display:grid!important;place-items:center!important;flex:none!important;width:62px!important;height:62px!important;padding:0!important;margin:0 6px 0 8px!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#242424!important}
+header .search-filter:hover,header .search-filter[aria-expanded=true]{background:#fff0e6!important;color:#ed5b00!important}
+header .search-filter svg{width:28px!important;height:28px!important;margin:0!important;color:inherit!important}
+header .search-filter svg circle{stroke:currentColor}
+header .search-filter-panel{position:absolute;top:calc(100% + 9px);right:0;z-index:90;width:min(370px,100%);padding:14px;background:#fff;border:1px solid #e6e6e6;border-radius:18px;box-shadow:0 18px 45px #1112;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+header .search-filter-panel[hidden]{display:none!important}
+header .search-filter-panel strong{grid-column:1/-1;padding:5px 7px 9px;font-size:14px}
+header .search-filter-panel a{padding:9px 7px;border-radius:8px;color:#1f2a25;font-size:14px;font-weight:700;text-decoration:none}
+header .search-filter-panel a:hover,header .search-filter-panel a:focus-visible{background:#fff0e6;color:#dd5702}
+header .fulfillment-switch{flex:0 0 auto;display:flex;align-items:center;height:66px;padding:3px;border:1.5px solid #dedede;border-radius:999px;background:#fff;white-space:nowrap}
+header .fulfillment-option{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:158px;height:58px;padding:0 18px;border:1.5px solid transparent;border-radius:999px;background:transparent;color:#737373;font-size:19px;font-weight:700;white-space:nowrap}
+header .fulfillment-option svg{width:27px;height:27px;flex:none}
+header .fulfillment-option.is-active{border-color:#ff671e;background:#fff;color:#f2610b;box-shadow:0 2px 6px #f2610b12}
+header .fulfillment-option:hover:not(.is-active){color:#df5d09;background:#fff6ef}
+header .head-actions{display:flex!important;align-items:center!important;flex:0 0 auto!important;gap:24px!important;margin:0!important;padding-left:28px!important;border-left:1px solid #e5e5e5!important}
+header .icon-link{display:inline-flex!important;align-items:center!important;gap:10px!important;color:#111!important;font-size:18px!important;font-weight:700!important;white-space:nowrap!important}
+header .icon-link svg{width:28px!important;height:28px!important;stroke-width:1.8!important}
+header .cart-link{height:66px;padding:0 24px!important;border-radius:19px!important;background:linear-gradient(105deg,#ff6e00,#f15800)!important;color:#fff!important}
+header .cart-link svg{color:#fff!important}
+header .cart-link .count{display:grid!important;place-items:center!important;min-width:24px!important;height:24px!important;padding:0 4px!important;margin:0!important;border-radius:50%!important;background:#fff!important;color:#f26708!important;font-size:12px!important;font-weight:800!important}
 header .mobile-menu{display:none!important}
-header .navrow{display:block!important;background:linear-gradient(105deg,#f8790a,#f15a00)!important;border:0!important}
-header .navrow .shell{height:64px!important;display:flex!important;align-items:center!important;gap:clamp(17px,2.2vw,38px)!important;overflow-x:auto!important;scrollbar-width:none!important;white-space:nowrap!important}
+header .navrow{position:relative;display:block!important;background:linear-gradient(100deg,#ff6600,#f15400)!important;border:0!important}
+header .navrow .shell{height:78px!important;display:flex!important;align-items:center!important;gap:clamp(25px,3.1vw,64px)!important;overflow-x:auto!important;scrollbar-width:none!important;white-space:nowrap!important}
 header .navrow .shell::-webkit-scrollbar{display:none}
-header .navrow a{display:inline-flex!important;align-items:center!important;flex:none!important;gap:10px!important;color:#fff!important;font-size:16px!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important}
-header .navrow a:hover,header .navrow a:focus-visible{text-decoration:underline!important;text-underline-offset:5px!important;color:#fff!important}
+header .navrow a{display:inline-flex!important;align-items:center!important;flex:none!important;gap:11px!important;color:#fff!important;font-size:19px!important;font-weight:700!important;line-height:1.1!important;white-space:nowrap!important}
+header .navrow a:hover,header .navrow a:focus-visible{color:#fff!important;text-decoration:underline!important;text-underline-offset:5px!important}
 header .navrow .all{font-weight:800!important}
-header .navrow .all svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2}
-header .navrow .right{margin-left:auto!important;color:#fff!important}
+header .navrow .all svg{width:28px;height:28px;fill:currentColor;stroke:none}
+header .navrow .all svg circle{r:1.8}
+header .nav-caret{font-size:25px;font-weight:400;line-height:0;transform:translateY(-4px)}
+header .navrow .nav-favorites{display:none!important}
+header .navrow .right{margin-left:auto!important;padding-left:42px!important;border-left:1px solid #ffb185!important;color:#fff!important}
+header .nav-categories-panel{position:absolute;top:100%;left:max(40px,calc((100% - 1940px)/2));z-index:85;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:min(540px,calc(100vw - 40px));padding:18px;background:#fff;border:1px solid #e5e5e5;border-radius:0 0 18px 18px;box-shadow:0 18px 45px #1113}
+header .nav-categories-panel[hidden]{display:none!important}
+header .nav-categories-panel strong{grid-column:1/-1;padding:4px 10px 10px;font-size:16px}
+header .nav-categories-panel a{display:block!important;padding:12px 10px;border-radius:9px;color:#1f2a25!important;font-size:15px!important;font-weight:700!important;text-decoration:none!important;white-space:normal!important}
+header .nav-categories-panel a:hover,header .nav-categories-panel a:focus-visible{background:#fff0e6;color:#db5704!important}
 
-@media(min-width:1451px){
-  header .head-main{height:106px!important;min-height:106px!important}
-  header .brand-logo{width:255px!important;max-height:78px!important}
-  header .search,header .search button[type=submit]{height:62px!important}
-  header .search input{font-size:18px!important}
-  header .search button[type=submit]{min-width:150px!important;font-size:19px!important}
-  header .icon-link{font-size:18px!important}
-  header .navrow .shell{height:76px!important}
-  header .navrow a{font-size:18px!important}
+@media(max-width:1700px){
+  header .head-main.shell,header .navrow .shell{width:min(100% - 48px,1620px)!important}
+  header .head-main{height:94px!important;min-height:94px!important;gap:17px!important}
+  header .brand-icon{width:57px;height:57px}
+  header .brand-copy strong{font-size:29px}
+  header .brand-copy small{font-size:16px}
+  header .search{height:58px!important}
+  header .search .search-glass{width:22px!important;height:22px!important;margin-inline:19px 14px!important}
+  header .search input{font-size:16px!important}
+  header .search-filter{width:48px!important;height:48px!important}
+  header .search-filter svg{width:24px!important;height:24px!important}
+  header .fulfillment-switch{height:56px}
+  header .fulfillment-option{min-width:125px;height:48px;padding-inline:12px;gap:7px;font-size:16px}
+  header .fulfillment-option svg{width:23px;height:23px}
+  header .head-actions{gap:14px!important;padding-left:17px!important}
+  header .icon-link{font-size:15px!important;gap:7px!important}
+  header .icon-link svg{width:23px!important;height:23px!important}
+  header .cart-link{height:56px;padding-inline:17px!important;border-radius:16px!important}
+  header .navrow .shell{height:64px!important;gap:clamp(17px,2.4vw,38px)!important}
+  header .navrow a{font-size:16px!important}
+  header .navrow .all svg{width:23px;height:23px}
+  header .navrow .right{padding-left:26px!important}
 }
-
-@media(max-width:1450px){
-  header .head-main.shell,header .navrow .shell{width:min(100% - 42px,1340px)!important}
-  header .brand{margin-right:17px!important}
-  header .brand-logo{width:190px!important}
-  header .delivery-trigger{max-width:168px!important;margin-right:17px!important;padding-inline:14px!important;gap:8px!important}
-  header .delivery-trigger strong{font-size:15px!important;max-width:92px!important}
-  header .head-actions{margin-left:17px!important;padding-left:16px!important;gap:13px!important}
-  header .icon-link{font-size:14px!important;gap:6px!important}
-  header .navrow .shell{gap:clamp(13px,1.5vw,22px)!important}
-  header .navrow a{font-size:14px!important}
-}
-@media(max-width:1120px){
-  header .head-main{height:auto!important;min-height:76px!important;flex-wrap:wrap!important;column-gap:16px!important;padding:12px 0!important}
-  header .brand{margin-right:auto!important}
-  header .brand-logo{width:195px!important}
-  header .head-actions{margin:0!important;padding:0!important;border:0!important;gap:18px!important}
-  header .head-actions .label{display:none!important}
-  header .mobile-menu{display:block!important;order:2!important;margin:0!important;border:0!important;background:transparent!important;color:#111!important;font-size:27px!important;line-height:1!important;padding:7px!important}
-  header .delivery-trigger{order:3!important;flex:0 0 auto!important;max-width:180px!important;margin:10px 0 0!important;padding:3px 14px 3px 0!important;border:0!important;border-right:1px solid #e5e5e5!important}
-  header .search{order:4!important;flex:1 1 300px!important;margin:10px 0 0!important}
+@media(max-width:1170px){
+  header .head-main{height:auto!important;min-height:74px!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto!important;grid-template-areas:'brand search actions menu' 'fulfill fulfill fulfill fulfill'!important;gap:10px 14px!important;padding:10px 0!important}
+  header .brand{grid-area:brand}
+  header .brand-icon{width:48px;height:48px}
+  header .brand-copy strong{font-size:25px}
+  header .brand-copy small{font-size:13px}
+  header .search{grid-area:search;min-width:0!important;max-width:none!important;margin:0!important}
+  header .fulfillment-switch{grid-area:fulfill;width:max-content;height:48px}
+  header .fulfillment-option{min-width:128px;height:40px}
+  header .head-actions{grid-area:actions;border:0!important;padding:0!important}
+  header .head-actions .account .label{display:none!important}
+  header .mobile-menu{grid-area:menu;display:block!important;margin:0!important;padding:6px!important;border:0!important;background:transparent!important;color:#111!important;font-size:26px!important;line-height:1!important}
   header .navrow{display:none!important}
   header .navrow.open{display:block!important}
-  header .navrow .shell{height:auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 18px!important;padding:10px 0!important;overflow:visible!important;white-space:normal!important}
+  header .navrow .shell{height:auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 18px!important;padding-block:11px!important;overflow:visible!important;white-space:normal!important}
   header .navrow a{min-height:48px!important;white-space:normal!important}
-  header .navrow .right{margin:0!important}
+  header .navrow .nav-favorites{display:inline-flex!important}
+  header .navrow .right{margin:0!important;padding:0!important;border:0!important}
+  header .nav-categories-panel{position:static;width:100%;border-radius:14px;margin:0 auto 10px}
 }
 @media(max-width:700px){
   header .head-main.shell,header .navrow .shell{width:min(100% - 34px,500px)!important}
-  header .head-main{column-gap:8px!important;row-gap:0!important;padding:10px 0 12px!important}
-  header .brand-logo{width:158px!important;max-height:54px!important}
-  header .head-actions{gap:10px!important}
+  header .head-main{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:'brand actions menu' 'search search search' 'fulfill fulfill fulfill'!important;gap:9px 5px!important}
+  header .brand-icon{width:42px;height:42px}
+  header .brand{gap:4px!important}
+  header .brand-copy strong{font-size:22px}
+  header .brand-copy small{font-size:11px}
+  header .search{height:48px!important}
+  header .search .search-glass{width:19px!important;height:19px!important;margin-inline:16px 9px!important}
+  header .search input{font-size:14px!important}
+  header .search-filter{width:40px!important;height:40px!important;margin-right:3px!important}
+  header .search-filter svg{width:21px!important;height:21px!important}
+  header .search-filter-panel{top:calc(100% + 54px)}
+  header .head-actions{justify-self:end;gap:9px!important}
   header .head-actions .account{display:none!important}
-  header .icon-link svg{width:22px!important;height:22px!important}
-  header .icon-link .count{min-width:19px!important;height:19px!important;font-size:10px!important;margin-left:-8px!important}
-  header .mobile-menu{font-size:24px!important;padding:5px!important}
-  header .delivery-trigger{order:3!important;flex-basis:100%!important;max-width:100%!important;min-height:39px!important;margin:2px 0 0!important;padding:0!important;border:0!important}
-  header .delivery-trigger .pin{width:23px;height:23px}
-  header .delivery-trigger .pin svg{width:20px;height:20px}
-  header .delivery-trigger .location-copy{display:flex!important;align-items:baseline!important;gap:5px!important}
-  header .delivery-trigger small{font-size:13px!important}
-  header .delivery-trigger strong{font-size:14px!important;max-width:220px!important}
-  header .delivery-trigger .caret{margin-top:0!important}
-  header .search{order:4!important;flex-basis:100%!important;height:45px!important;min-width:0!important;margin:0!important}
-  header .search svg{width:18px!important;height:18px!important;margin-inline:15px 9px!important}
-  header .search input{font-size:15px!important}
-  header .search button[type=submit]{height:45px!important;min-width:88px!important;padding:0 12px!important;font-size:14px!important}
+  header .cart-link{height:40px;padding-inline:10px!important;border-radius:11px!important}
+  header .cart-link svg{width:20px!important;height:20px!important}
+  header .cart-link .label{font-size:13px!important}
+  header .cart-link .count{min-width:18px!important;height:18px!important;font-size:10px!important}
+  header .mobile-menu{font-size:23px!important;padding:5px!important}
+  header .fulfillment-switch{justify-self:center;height:43px}
+  header .fulfillment-option{min-width:122px;height:35px;font-size:14px}
+  header .fulfillment-option svg{width:20px;height:20px}
   header .navrow .shell{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
